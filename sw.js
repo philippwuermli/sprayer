@@ -1,5 +1,5 @@
 // Speichert die ganze App auf dem Gerät, damit sie offline startet.
-// a76a8ebeab ändert sich mit jeder neuen App-Version, dadurch lädt der Browser sie neu.
+// 977e765ed3 ändert sich mit jeder neuen App-Version, dadurch lädt der Browser sie neu.
 const CACHE = 'sprayer-__VERSION__';
 const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
