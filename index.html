@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Sprayer Prototyp</title>
+<meta name="claude:search" content="Sprayer, ein Prototyp einer Graffiti-App: Man sprüht mit dem Finger auf eine bildschirmfüllende Backsteinwand. Unten liegt eine schmale Leiste mit Rückgängig, Abstand zur Wand und Leeren. Malen, Zeichnen, Spraydose, Spray Paint.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a2523">
+  <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#f4f3f1;background:#2a2523;margin:0;font:500 15px/1.2 -apple-system,system-ui,sans-serif;position:fixed;inset:0;overflow:hidden}[hidden]{display:none!important}#wall{touch-action:none;width:100%;height:100%;display:block;position:absolute;inset:0}#bar{left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:#1c1b1adb;border-radius:18px;align-items:center;gap:4px;width:min(100% - 24px,440px);height:60px;padding:0 6px;transition:opacity .2s,transform .2s;display:flex;position:absolute;transform:translate(-50%)}.spraying #bar{opacity:0;pointer-events:none;transform:translate(-50%,12px)}button{width:52px;height:52px;color:inherit;touch-action:manipulation;background:0 0;border:0;border-radius:13px;flex:none;place-items:center;padding:0;display:grid}button:active{background:#ffffff1f}button:disabled{opacity:.3}button:focus-visible,input:focus-visible{outline-offset:-2px;outline:2px solid #fff}svg{fill:none;stroke:currentColor;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;width:25px}#distance{color:#cbc8c4;flex:1;align-items:center;gap:10px;min-width:0;font-size:14px;display:flex}input[type=range]{appearance:none;touch-action:none;background:0 0;border-radius:10px;flex:1;min-width:0;height:52px;margin:0}input[type=range]::-webkit-slider-runnable-track{background:#ffffff47;border-radius:2px;height:4px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:#f4f3f1;border-radius:50%;width:28px;height:28px;margin-top:-12px}#hint{left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;pointer-events:none;text-shadow:0 1px 6px #000c;margin:0;transition:opacity .3s;position:absolute}.started #hint{opacity:0}#stats{left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap;background:#1c1b1abf;border-radius:12px;padding:7px 12px;font-size:13px;transition:opacity .2s;position:absolute;transform:translate(-50%)}.spraying #stats{opacity:0}#error{text-align:center;background:#2a2523;place-items:center;padding:32px;line-height:1.45;display:grid;position:absolute;inset:0}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="wall" aria-label="Wand zum Besprayen"></canvas>
+<output id="stats" hidden></output>
+<p id="hint">Mit dem Finger sprayen</p>
+<div id="bar" role="toolbar" aria-label="Werkzeuge">
+  <button id="undo" type="button" aria-label="Rückgängig" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4.5 9.5 9 14M5 9.5h9a5 5 0 0 1 0 10h-3"/></svg>
+  </button>
+  <label id="distance">
+    <span>Nah</span>
+    <input id="range" type="range" min="0" max="100" value="35" aria-label="Abstand zur Wand">
+    <span>Weit</span>
+  </label>
+  <button id="clear" type="button" aria-label="Wand leeren" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 10.5v5.5M13.5 10.5v5.5"/></svg>
+  </button>
+</div>
+<div id="error" role="alert" hidden></div>
+<script type="module">function e(e,t,n){let r=e.createProgram();for(let[i,a]of[[e.VERTEX_SHADER,t],[e.FRAGMENT_SHADER,n]]){let t=e.createShader(i);if(e.shaderSource(t,`#version 300 es
+precision highp float;
+precision highp sampler2D;
+${a}`),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS)&&!e.isContextLost())throw Error(e.getShaderInfoLog(t)??`Shader-Fehler`);e.attachShader(r,t),e.deleteShader(t)}if(e.linkProgram(r),!e.getProgramParameter(r,e.LINK_STATUS)&&!e.isContextLost())throw Error(e.getProgramInfoLog(r)??`Shader-Fehler`);return r}function t(e,t,n,r){let i=e.createTexture();e.bindTexture(e.TEXTURE_2D,i),e.texStorage2D(e.TEXTURE_2D,1,r,t,n),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE);let a=e.createFramebuffer();return e.bindFramebuffer(e.FRAMEBUFFER,a),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,i,0),e.clearColor(0,0,0,0),e.clear(e.COLOR_BUFFER_BIT),{texture:i,framebuffer:a}}function n(e){let t=e>>>0;return()=>{t=t+0x6d2b79f5>>>0;let e=t;return e=Math.imul(e^e>>>15,e|1),(((e^=e+Math.imul(e^e>>>7,e|61))^e>>>14)>>>0)/4294967296}}var r=(e,t,n)=>e+(t-e)*n,i=5,a=.022,o=(e,t)=>1/(1+1/(2*Math.PI*e*t)),s=class{sink;random;radius;falloff;densityPerPass;densityPerSecond;dropletsPerRadius;raw=null;filtered=null;previousMiddle=null;speed=0;dropletDebt=0;constructor(e,t){this.sink=t;let i=e.distance;this.random=n(e.seed),this.radius=20*6**i,this.falloff=r(3.2,1.9,Math.sqrt(i)),this.densityPerPass=r(3.4,.7,i**.8),this.densityPerSecond=r(3.2,.9,i),this.dropletsPerRadius=r(16,90,i)}add(e,t,n){if(!this.raw||!this.filtered){let r={x:e,y:t,t:n};this.raw=this.filtered=this.previousMiddle=r;for(let n=0;n<4;n++)this.emit(e,t,this.radius*.12,.012);return}let s=Math.max(.001,(n-this.raw.t)/1e3),c=Math.hypot(e-this.raw.x,t-this.raw.y)/s;this.speed+=(c-this.speed)*o(12,s);let l=o(i+a*this.speed,s),u={x:r(this.filtered.x,e,l),y:r(this.filtered.y,t,l),t:n};this.raw={x:e,y:t,t:n};let d=((e,t)=>({x:(e.x+t.x)/2,y:(e.y+t.y)/2,t:(e.t+t.t)/2}))(this.filtered,u);this.curve(this.previousMiddle,this.filtered,d),this.previousMiddle=d,this.filtered=u}end(){this.filtered&&this.previousMiddle&&this.curve(this.previousMiddle,this.filtered,this.filtered)}curve(e,t,n){let r=(Math.hypot(n.x-e.x,n.y-e.y)+Math.hypot(t.x-e.x,t.y-e.y)+Math.hypot(n.x-t.x,n.y-t.y))/2,i=Math.min(.05,Math.max(0,n.t-e.t)/1e3),a=Math.max(1,Math.ceil(r/(this.radius*.2)));for(let o=0;o<a;o++){let s=(o+this.random())/a,c=1-s;this.emit(c*c*e.x+2*c*s*t.x+s*s*n.x,c*c*e.y+2*c*s*t.y+s*s*n.y,r/a,i/a)}}emit(e,t,n,r){let{random:i,radius:a,sink:o}=this,s=this.densityPerPass*n/(a*1.2)+this.densityPerSecond*r;for(o.mist(e,t,a,s,this.falloff,i(),i()),this.dropletDebt+=this.dropletsPerRadius*(n/a+r*1.5);this.dropletDebt>=1;){this.dropletDebt--;let n=i()*Math.PI*2,r=i()<.6?Math.sqrt(-Math.log(1-i()*.98))*.72:1-Math.log(1-i()*.97)*.5,s=.7+i()**5*2.1;o.droplet(e+Math.cos(n)*r*a,t+Math.sin(n)*r*a,s,.4+i()*.5)}}},c=`
+uniform vec2 size;
+layout(location=0) out vec4 outWall;
+layout(location=1) out vec4 outRelief;
+
+uint hashInt(uvec2 q) {
+  q = q * uvec2(1597334677u, 3812015801u);
+  uint n = (q.x ^ q.y) * 1597334677u;
+  n ^= n >> 15; n *= 2246822519u; n ^= n >> 13;
+  return n;
+}
+float hash(vec2 p) { return float(hashInt(uvec2(ivec2(floor(p)) + 32768)) >> 8) / 16777216.0; }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 17.3; a *= 0.5; }
+  return v;
+}
+
+const vec2 BRICK = vec2(158.0, 52.0);
+const float JOINT = 5.5;
+
+// x = Höhe, y = 1 auf dem Stein und 0 in der Fuge, zw = Nummer des Steins
+vec4 brick(vec2 p) {
+  p += (vec2(noise(p * 0.03), noise(p * 0.03 + 40.0)) - 0.5) * 5.0;
+  float row = floor(p.y / BRICK.y);
+  p.x += mod(row, 2.0) * BRICK.x * 0.5 + (hash(vec2(row, 7.0)) - 0.5) * 9.0;
+  vec2 id = vec2(floor(p.x / BRICK.x), row);
+  vec2 q = abs(fract(p / BRICK) - 0.5) * BRICK;
+  vec2 edge = BRICK * 0.5 - JOINT + (hash(id + 3.0) - 0.5) * 2.0 - q;
+  float corner = 5.0;
+  vec2 c = max(corner - edge, 0.0);
+  float d = min(max(corner - edge.x, corner - edge.y), 0.0) + length(c) - corner;
+  d += (noise(p * 0.16) - 0.5) * 3.4 + (noise(p * 0.45) - 0.5) * 1.5;
+  float stone = 1.0 - smoothstep(-2.2, 1.6, d);
+  float pits = smoothstep(0.66, 0.82, noise(p * 0.21 + id * 5.0)) * 0.17;
+  float surface = 0.72 + 0.16 * fbm(p * 0.06 + id * 9.0) + 0.09 * noise(p * 0.55) - pits + (hash(id) - 0.5) * 0.12;
+  float mortar = 0.16 + 0.13 * fbm(p * 0.22) + 0.07 * noise(p * 0.8);
+  return vec4(mix(mortar, surface, stone), stone, id);
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+  vec4 b = brick(p);
+  float hx = brick(p + vec2(1.3, 0)).x - brick(p - vec2(1.3, 0)).x;
+  float hy = brick(p + vec2(0, 1.3)).x - brick(p - vec2(0, 1.3)).x;
+  // Licht von links oben
+  float light = 1.0 + clamp(hx * 0.42 + hy * 0.72, -0.36, 0.24);
+  // Schlagschatten der oberen Steinkante in der Fuge
+  float shadow = max(0.0, brick(p - vec2(2.5, 5.0)).x - b.x);
+  light *= 1.0 - 0.42 * smoothstep(0.1, 0.6, shadow);
+  light *= mix(0.88, 1.0, b.y);
+
+  float pick = hash(b.zw + 11.0), tone = hash(b.zw + 23.0);
+  vec3 stone = mix(vec3(0.46, 0.245, 0.19), vec3(0.565, 0.325, 0.25), pick);
+  stone = mix(stone, vec3(0.33, 0.185, 0.16), smoothstep(0.8, 1.0, tone) * 0.75);
+  stone = mix(stone, vec3(0.66, 0.43, 0.32), smoothstep(0.16, 0.0, tone) * 0.6);
+  stone *= 0.82 + 0.36 * fbm(p * 0.045 + b.zw * 3.0);
+  stone = mix(stone, vec3(0.70, 0.62, 0.56), smoothstep(0.60, 0.85, fbm(p * 0.02 + 5.0)) * 0.5);
+  vec3 mortar = vec3(0.57, 0.54, 0.50) * (0.76 + 0.36 * fbm(p * 0.12));
+  vec3 color = mix(mortar, stone, b.y);
+
+  float weather = 0.84 + 0.32 * fbm(p * vec2(0.007, 0.0028));
+  float vignette = 1.0 - 0.16 * smoothstep(0.35, 0.95, length((p / size - 0.5) * vec2(0.9, 1.15)));
+  float grain = 0.965 + 0.07 * hash(p);
+  outWall = vec4(color * light * weather * vignette * grain, 1.0);
+  outRelief = vec4(clamp(light * grain * mix(1.0, weather * vignette, 0.6) * 0.5, 0.0, 1.0), clamp(b.x * 1.15, 0.0, 1.0), 0.0, 1.0);
+}`,l=`
+void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0, 0, 1); }`,u=`
+layout(location=0) in vec4 stamp;  // x, y, Radius, Dichte
+layout(location=1) in vec3 grain;  // Abfall, Versatz im Rauschen
+uniform vec2 size;
+out vec2 local; out vec2 noiseUv;
+flat out float density; flat out float falloff;
+const float EXTENT = 2.6;
+void main() {
+  vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
+  local = corner * EXTENT;
+  density = stamp.w; falloff = grain.x;
+  vec2 p = stamp.xy + local * stamp.z;
+  noiseUv = p / 256.0 + grain.yz;
+  gl_Position = vec4(p / size * 2.0 - 1.0, 0, 1);
+}`,d=`
+in vec2 local; in vec2 noiseUv;
+flat in float density; flat in float falloff;
+uniform sampler2D noiseMap; uniform vec3 color;
+out vec4 outColor;
+void main() {
+  float r = length(local);
+  if (r > 2.6) discard;
+  float core = exp(-pow(r * 1.12, falloff));
+  float halo = 0.03 * exp(-r * r * 0.75) * smoothstep(2.6, 1.6, r);
+  // Einzelne Pixel bekommen viel, die meisten wenig: das ergibt feines Korn mit gleichem Mittelwert.
+  float n = texture(noiseMap, noiseUv).r;
+  float speck = pow(n, 14.0) * 15.0;
+  float a = 1.0 - exp(-density * (core + halo) * mix(1.0, speck, 0.92));
+  outColor = vec4(color * a, a);
+}`,f=`
+layout(location=0) in vec4 drop;  // x, y, Radius, Deckkraft
+uniform vec2 size;
+flat out vec2 shape;
+void main() {
+  shape = drop.zw;
+  gl_PointSize = ceil(drop.z * 2.0 + 2.0);
+  gl_Position = vec4(drop.xy / size * 2.0 - 1.0, 0, 1);
+}`,p=`
+flat in vec2 shape;
+uniform vec3 color;
+out vec4 outColor;
+void main() {
+  float d = length(gl_PointCoord - 0.5) * ceil(shape.x * 2.0 + 2.0);
+  float a = shape.y * clamp(shape.x + 0.5 - d, 0.0, 1.0);
+  outColor = vec4(color * a, a);
+}`,m=`
+uniform sampler2D wallMap, reliefMap, paintMap;
+uniform vec4 view;  // Skalierung und Versatz vom Bildschirm zur Arbeitsfläche
+out vec4 outColor;
+void main() {
+  vec2 uv = gl_FragCoord.xy * view.xy + view.zw;
+  vec3 wall = texture(wallMap, uv).rgb;
+  vec2 relief = texture(reliefMap, uv).rg;
+  vec4 paint = texture(paintMap, uv);
+  vec3 color = paint.rgb / max(paint.a, 0.0001);
+  // Vertiefungen und Fugen nehmen weniger Farbe an als vorstehende Stellen.
+  float thickness = -log(max(1.0 - paint.a, 0.002));
+  float cover = 1.0 - exp(-thickness * mix(0.42, 1.12, relief.g));
+  // Struktur und Schatten der Wand bleiben auf der Farbe sichtbar.
+  vec3 lit = color * relief.r * 2.0;
+  outColor = vec4(mix(wall, lit, cover * 0.97), 1);
+}`,h=7,g=4,_=512,v=4096,y=class{width;height;gl;mistProgram;dropletProgram;compositeProgram;emptyArray;mistArray;dropletArray;mistBuffer;dropletBuffer;noise;wall;relief;paint;base;target;color=[1,1,1];mistData=new Float32Array(_*h);dropletData=new Float32Array(v*g);mistCount=0;dropletCount=0;uniforms=new Map;constructor(e,t,n){this.width=t,this.height=n;let r=e.getContext(`webgl2`,{alpha:!1,antialias:!1,depth:!1,stencil:!1,powerPreference:`high-performance`});if(!r)throw Error(`WebGL2 fehlt`);this.gl=r,this.setup()}setup(){let{gl:r,width:i,height:a}=this;this.uniforms.clear(),this.mistCount=this.dropletCount=0;let o=function(e){if(!e.getExtension(`EXT_color_buffer_half_float`)&&!e.getExtension(`EXT_color_buffer_float`))return!1;let n=t(e,4,4,e.RGBA16F),r=e.checkFramebufferStatus(e.FRAMEBUFFER)===e.FRAMEBUFFER_COMPLETE&&e.getError()===e.NO_ERROR;return e.deleteFramebuffer(n.framebuffer),e.deleteTexture(n.texture),r}(r)?r.RGBA16F:r.RGBA8;this.mistProgram=e(r,u,d),this.dropletProgram=e(r,f,p),this.compositeProgram=e(r,l,m),this.emptyArray=r.createVertexArray(),this.mistArray=r.createVertexArray(),this.mistBuffer=r.createBuffer(),r.bindVertexArray(this.mistArray),r.bindBuffer(r.ARRAY_BUFFER,this.mistBuffer),r.bufferData(r.ARRAY_BUFFER,this.mistData.byteLength,r.STREAM_DRAW),r.enableVertexAttribArray(0),r.vertexAttribPointer(0,4,r.FLOAT,!1,28,0),r.vertexAttribDivisor(0,1),r.enableVertexAttribArray(1),r.vertexAttribPointer(1,3,r.FLOAT,!1,28,16),r.vertexAttribDivisor(1,1),this.dropletArray=r.createVertexArray(),this.dropletBuffer=r.createBuffer(),r.bindVertexArray(this.dropletArray),r.bindBuffer(r.ARRAY_BUFFER,this.dropletBuffer),r.bufferData(r.ARRAY_BUFFER,this.dropletData.byteLength,r.STREAM_DRAW),r.enableVertexAttribArray(0),r.vertexAttribPointer(0,4,r.FLOAT,!1,0,0);let s=n(1),c=new Uint8Array(65536).map(()=>s()*256);this.noise=r.createTexture(),r.bindTexture(r.TEXTURE_2D,this.noise),r.texImage2D(r.TEXTURE_2D,0,r.R8,256,256,0,r.RED,r.UNSIGNED_BYTE,c),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.NEAREST),this.paint=t(r,i,a,o),this.base=t(r,i,a,o),this.target=this.paint,this.wall=t(r,i,a,r.RGBA8),this.relief=t(r,i,a,r.RGBA8),this.drawWall()}uniform(e,t){let n=this.uniforms.get(e);return n||this.uniforms.set(e,n=new Map),n.has(t)||n.set(t,this.gl.getUniformLocation(e,t)),n.get(t)}drawWall(){let{gl:t}=this,n=e(t,l,c),r=t.createFramebuffer();t.bindFramebuffer(t.FRAMEBUFFER,r),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,this.wall.texture,0),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT1,t.TEXTURE_2D,this.relief.texture,0),t.drawBuffers([t.COLOR_ATTACHMENT0,t.COLOR_ATTACHMENT1]),t.viewport(0,0,this.width,this.height),t.disable(t.BLEND),t.useProgram(n),t.uniform2f(t.getUniformLocation(n,`size`),this.width,this.height),t.bindVertexArray(this.emptyArray),t.drawArrays(t.TRIANGLES,0,3),t.deleteFramebuffer(r),t.deleteProgram(n)}beginStroke(e){return this.flush(),this.color=e.color,new s(e,this)}mist(e,t,n,r,i,a,o){this.mistCount===_&&this.flush(),this.mistData.set([e,this.height-t,n,r,i,a,o],this.mistCount++*h)}droplet(e,t,n,r){this.dropletCount===v&&this.flush(),this.dropletData.set([e,this.height-t,n,r],this.dropletCount++*g)}flush(){if(!this.mistCount&&!this.dropletCount)return;let{gl:e}=this;e.bindFramebuffer(e.FRAMEBUFFER,this.target.framebuffer),e.viewport(0,0,this.width,this.height),e.enable(e.BLEND),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),this.mistCount&&(e.useProgram(this.mistProgram),e.uniform2f(this.uniform(this.mistProgram,`size`),this.width,this.height),e.uniform3fv(this.uniform(this.mistProgram,`color`),this.color),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,this.noise),e.uniform1i(this.uniform(this.mistProgram,`noiseMap`),0),e.bindVertexArray(this.mistArray),e.bindBuffer(e.ARRAY_BUFFER,this.mistBuffer),e.bufferData(e.ARRAY_BUFFER,this.mistData.subarray(0,this.mistCount*h),e.STREAM_DRAW),e.drawArraysInstanced(e.TRIANGLE_STRIP,0,4,this.mistCount)),this.dropletCount&&(e.useProgram(this.dropletProgram),e.uniform2f(this.uniform(this.dropletProgram,`size`),this.width,this.height),e.uniform3fv(this.uniform(this.dropletProgram,`color`),this.color),e.bindVertexArray(this.dropletArray),e.bindBuffer(e.ARRAY_BUFFER,this.dropletBuffer),e.bufferData(e.ARRAY_BUFFER,this.dropletData.subarray(0,this.dropletCount*g),e.STREAM_DRAW),e.drawArrays(e.POINTS,0,this.dropletCount)),this.mistCount=this.dropletCount=0}play(e,t){if(this.flush(),this.target=t,e.kind===`clear`)this.wipe(t);else{let t=this.beginStroke(e),n=e.samples;for(let e=0;e<n.length;e+=3)t.add(n[e],n[e+1],n[e+2]);t.end(),this.flush()}this.target=this.paint}wipe(e){let{gl:t}=this;t.bindFramebuffer(t.FRAMEBUFFER,e.framebuffer),t.clearColor(0,0,0,0),t.clear(t.COLOR_BUFFER_BIT)}clear(){this.flush(),this.wipe(this.paint)}bake(e){this.play(e,this.base)}rebuild(e){let{gl:t,width:n,height:r}=this;this.mistCount=this.dropletCount=0,t.bindFramebuffer(t.READ_FRAMEBUFFER,this.base.framebuffer),t.bindFramebuffer(t.DRAW_FRAMEBUFFER,this.paint.framebuffer),t.blitFramebuffer(0,0,n,r,0,0,n,r,t.COLOR_BUFFER_BIT,t.NEAREST);let i=e.findLastIndex(e=>e.kind===`clear`);for(let t of e.slice(Math.max(0,i)))this.play(t,this.paint)}present(){let{gl:e}=this,t=e.canvas,n=this.compositeProgram,r=Math.max(t.width/this.width,t.height/this.height),i=1/(this.width*r),a=1/(this.height*r);e.bindFramebuffer(e.FRAMEBUFFER,null),e.viewport(0,0,t.width,t.height),e.disable(e.BLEND),e.useProgram(n),e.uniform4f(this.uniform(n,`view`),i,a,.5-t.width*i/2,.5-t.height*a/2),[[`wallMap`,this.wall],[`reliefMap`,this.relief],[`paintMap`,this.paint]].forEach(([t,r],i)=>{e.activeTexture(e.TEXTURE0+i),e.bindTexture(e.TEXTURE_2D,r.texture),e.uniform1i(this.uniform(n,t),i)}),e.bindVertexArray(this.emptyArray),e.drawArrays(e.TRIANGLES,0,3)}},b=[.05,.62,.68],x=e=>document.getElementById(e),S=x(`wall`),C=x(`undo`),w=x(`clear`),T=x(`range`),E=x(`stats`);function D(){let e=x(`error`);e.textContent=`Die Wand konnte nicht geladen werden. Schliesse andere Tabs und lade die Seite neu. Es braucht eine aktuelle Version von Safari.`,e.hidden=!1}function O(){let e=Math.max(1,innerWidth),t=Math.max(1,innerHeight),n=2048/Math.max(e,t),r=new y(S,Math.round(e*n),Math.round(t*n)),i=[],a=0,o=null,s=!0,c=!1,l=()=>{let e=Math.min(devicePixelRatio||1,3,2048/Math.max(innerWidth,innerHeight,1));S.width=Math.max(1,Math.round(innerWidth*e)),S.height=Math.max(1,Math.round(innerHeight*e)),s=!0},u=(e,t)=>{let n=S.getBoundingClientRect(),i=Math.max(n.width/r.width,n.height/r.height);return{x:(e-n.left-n.width/2)/i+r.width/2,y:(t-n.top-n.height/2)/i+r.height/2}},d=(e,t,n)=>{if(!o)return;let r=Math.max(o.t+.5,n);o.x=e,o.y=t,o.t=r,o.stroke.samples.push(Math.round(e*10)/10,Math.round(t*10)/10,Math.round(r*10)/10);let i=o.stroke.samples;c||o.emitter.add(i.at(-3),i.at(-2),i.at(-1)),s=!0},f=()=>{C.disabled=i.length<=a,w.disabled=i.length===0||i.at(-1).kind===`clear`},p=e=>{i.push(e),i.length-a>20&&!c&&r.bake(i[a++]),f()},m=e=>{let t=e.slice(1).map((t,n)=>t-e[n]).sort((e,t)=>e-t);if(t.length<20)return;let n=t.reduce((e,t)=>e+t,0)/t.length,r=t[Math.floor(t.length*.98)];E.textContent=`${Math.round(1e3/n)} Bilder/s, längste Pause ${Math.round(r)} ms`,E.hidden=!1};(function(e,t){let n=null,r=0,i=e=>Array.from(e).find(e=>e.identifier===n),a=e=>{n!==null&&(n=null,t.end(e))};e.addEventListener(`touchstart`,e=>{if(e.preventDefault(),n!==null&&!i(e.touches)&&a(!1),e.touches.length>1){a(e.timeStamp-r<160);return}let o=e.changedTouches[0];n=o.identifier,r=e.timeStamp,t.start(o.clientX,o.clientY,e.timeStamp)},{passive:!1}),e.addEventListener(`touchmove`,e=>{e.preventDefault();let n=i(e.changedTouches);n&&t.move(n.clientX,n.clientY,e.timeStamp)},{passive:!1});for(let t of[`touchend`,`touchcancel`])e.addEventListener(t,e=>{e.cancelable&&e.preventDefault(),i(e.touches)||a(!1)},{passive:!1});e.addEventListener(`pointerdown`,r=>{r.pointerType!==`touch`&&r.button===0&&(e.setPointerCapture(r.pointerId),n=-1,t.start(r.clientX,r.clientY,r.timeStamp))}),e.addEventListener(`pointermove`,e=>{e.pointerType!==`touch`&&n===-1&&t.move(e.clientX,e.clientY,e.timeStamp)});for(let t of[`pointerup`,`pointercancel`])e.addEventListener(t,e=>{e.pointerType!==`touch`&&a(!1)});document.addEventListener(`visibilitychange`,()=>{document.hidden&&a(!1)});for(let e of[`gesturestart`,`gesturechange`,`contextmenu`,`selectstart`,`dblclick`])document.addEventListener(e,e=>e.preventDefault(),{passive:!1})})(S,{start(e,t,n){if(c)return;let{x:i,y:a}=u(e,t),s={kind:`stroke`,seed:Math.floor(Math.random()*2**32),color:b,distance:Number(T.value)/100,samples:[]};o={stroke:s,emitter:r.beginStroke(s),x:i,y:a,t:n-1,frames:[]},d(i,a,n),document.body.classList.add(`spraying`,`started`)},move(e,t,n){let{x:r,y:i}=u(e,t);d(r,i,n)},end(e){if(document.body.classList.remove(`spraying`),!o)return;let{stroke:t,emitter:n,frames:l}=o;o=null,s=!0,e?c||r.rebuild(i.slice(a)):(c||(n.end(),r.flush()),p(t),m(l))}}),C.addEventListener(`click`,()=>{i.length<=a||c||(i.pop(),r.rebuild(i.slice(a)),f(),s=!0)}),w.addEventListener(`click`,()=>{c||(r.clear(),p({kind:`clear`}),s=!0)}),S.addEventListener(`webglcontextlost`,e=>{e.preventDefault(),c=!0}),S.addEventListener(`webglcontextrestored`,()=>{try{r.setup(),c=!1;for(let e of i.slice(0,a))r.bake(e);r.rebuild(i.slice(a)),s=!0}catch{D()}});let h=e=>{if(requestAnimationFrame(h),o){o.frames.push(e);let t=performance.now();t-o.t>24&&d(o.x,o.y,t)}s&&!c&&(s=!1,r.flush(),r.present())};addEventListener(`resize`,l),l(),requestAnimationFrame(h)}try{O()}catch(e){console.error(e),D()}</script>
+</body>
+</html>
