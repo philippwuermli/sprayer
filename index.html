@@ -2,36 +2,97 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<title>Sprayer Prototyp</title>
-<meta name="claude:search" content="Sprayer, ein Prototyp einer Graffiti-App: Man sprüht mit dem Finger auf eine bildschirmfüllende Backsteinwand. Unten liegt eine schmale Leiste mit Rückgängig, Abstand zur Wand und Leeren. Malen, Zeichnen, Spraydose, Spray Paint.">
+<title>Sprayer</title>
+<meta name="claude:search" content="Sprayer, eine Graffiti-App: Man sprayt mit dem Finger auf Backstein, Beton, Rolltor, Güterwagen, Unterführung oder ein eigenes Foto. Fünf Caps, Farbpalette, Abstand zur Wand, Drips, Rückgängig, Zoom, Galerie und Teilen als Bild. Malen, Zeichnen, Spraydose, Spray Paint.">
+<meta name="description" content="Graffiti sprayen mit dem Finger. Alles bleibt auf deinem Gerät.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#2a2523">
-  <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#f4f3f1;background:#2a2523;margin:0;font:500 15px/1.2 -apple-system,system-ui,sans-serif;position:fixed;inset:0;overflow:hidden}[hidden]{display:none!important}#wall{touch-action:none;width:100%;height:100%;display:block;position:absolute;inset:0}#bar{left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:#1c1b1adb;border-radius:18px;align-items:center;gap:4px;width:min(100% - 24px,440px);height:60px;padding:0 6px;transition:opacity .2s,transform .2s;display:flex;position:absolute;transform:translate(-50%)}.spraying #bar{opacity:0;pointer-events:none;transform:translate(-50%,12px)}button{width:52px;height:52px;color:inherit;touch-action:manipulation;background:0 0;border:0;border-radius:13px;flex:none;place-items:center;padding:0;display:grid}button:active{background:#ffffff1f}button:disabled{opacity:.3}button:focus-visible,input:focus-visible{outline-offset:-2px;outline:2px solid #fff}svg{fill:none;stroke:currentColor;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;width:25px}#distance{color:#cbc8c4;flex:1;align-items:center;gap:10px;min-width:0;font-size:14px;display:flex}input[type=range]{appearance:none;touch-action:none;background:0 0;border-radius:10px;flex:1;min-width:0;height:52px;margin:0}input[type=range]::-webkit-slider-runnable-track{background:#ffffff47;border-radius:2px;height:4px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:#f4f3f1;border-radius:50%;width:28px;height:28px;margin-top:-12px}#hint{left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;pointer-events:none;text-shadow:0 1px 6px #000c;margin:0;transition:opacity .3s;position:absolute}.started #hint{opacity:0}#stats{left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap;background:#1c1b1abf;border-radius:12px;padding:7px 12px;font-size:13px;transition:opacity .2s;position:absolute;transform:translate(-50%)}.spraying #stats{opacity:0}#error{text-align:center;background:#2a2523;place-items:center;padding:32px;line-height:1.45;display:grid;position:absolute;inset:0}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+<meta name="theme-color" content="#1c1b1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sprayer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+  <style>:root{--panel:#1c1b1af0;--ink:#f4f3f1;--soft:#b9b5b0;--line:#ffffff1f;--press:#ffffff24;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:var(--ink);background:#1c1b1a;margin:0;font:500 16px/1.3 -apple-system,system-ui,sans-serif;position:fixed;inset:0;overflow:hidden}[hidden]{display:none!important}#wall{touch-action:none;width:100%;height:100%;display:block;position:absolute;inset:0}h2{margin:0;font-size:19px;font-weight:600}p{margin:0}button,.item,.primary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:0 0;border:0;padding:0;text-decoration:none}button:disabled{opacity:.3}:is(button,input,a,label):focus-visible,label:focus-within:has(:focus-visible){outline-offset:-2px;outline:2px solid #fff}svg{fill:none;stroke:currentColor;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;width:25px}#bar{left:50%;bottom:calc(var(--bottom) + 10px);z-index:1;background:#1c1b1ae0;border-radius:18px;align-items:center;width:min(100% - 20px,460px);height:58px;padding:0 5px;transition:opacity .2s,transform .2s;display:flex;position:absolute;transform:translate(-50%)}.spraying #bar{opacity:0;pointer-events:none;transform:translate(-50%,12px)}#bar button{border-radius:13px;flex:none;place-items:center;width:46px;height:50px;display:grid}#bar button:active{background:var(--press)}#color-button i{border:2px solid #fff;border-radius:50%;width:30px;height:30px}#distance{flex:1;align-items:center;gap:6px;min-width:0;padding:0 4px;display:flex}#distance i{background:var(--soft);border-radius:50%;flex:none}.near{width:5px;height:5px}.far{filter:blur(2.5px);width:14px;height:14px}input[type=range]{appearance:none;touch-action:none;background:0 0;border-radius:10px;flex:1;width:0;min-width:0;height:50px;margin:0}input[type=range]::-webkit-slider-runnable-track{background:#ffffff47;border-radius:2px;height:4px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:var(--ink);border-radius:50%;width:26px;height:26px;margin-top:-11px}#shade{z-index:2;position:absolute;inset:0}.sheet{left:50%;bottom:calc(var(--bottom) + 76px);z-index:3;width:min(100% - 20px,460px);max-height:calc(100% - var(--top) - var(--bottom) - 96px);background:var(--panel);touch-action:pan-y;overscroll-behavior:contain;border-radius:20px;padding:14px;position:absolute;overflow-y:auto;transform:translate(-50%)}.item,.primary{text-align:left;border-radius:12px;align-items:center;width:100%;min-height:50px;padding:0 12px;display:flex}.item:active{background:var(--press)}.primary{background:var(--ink);color:#1c1b1a;justify-content:center;font-weight:600}#palette{grid-template-columns:repeat(6,1fr);gap:4px;display:grid}.swatch{place-items:center;height:46px;display:grid}.swatch i{background:var(--c);border-radius:50%;width:38px;height:38px;box-shadow:inset 0 0 0 1px #ffffff38}.swatch[aria-pressed=true] i{outline-offset:2px;outline:2px solid #fff}.row{border-top:1px solid var(--line);justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;display:flex}#recent{flex:1;min-width:0;display:flex;overflow:hidden}#recent .swatch{flex:0 44px;min-width:0}#recent .swatch i{width:28px;height:28px}#custom{background:var(--press);border-radius:12px;flex:none;align-items:center;height:46px;padding:0 14px;display:flex;position:relative}#custom input{opacity:0;width:100%;height:100%;position:absolute;inset:0}#caps{gap:2px;display:grid}.cap{text-align:left;border-radius:12px;align-items:center;gap:14px;min-height:62px;padding:0 10px;display:flex}.cap[aria-pressed=true]{background:var(--press)}.cap img{flex:none;width:116px;height:54px}.cap small,#info,#mode-hint,#share-hint{color:var(--soft);font-size:14px;font-weight:400;display:block}.segments{background:#ffffff17;border-radius:13px;grid-template-columns:1fr 1fr;padding:3px;display:grid}.segments button{border-radius:10px;height:44px}.segments [aria-checked=true]{background:var(--ink);color:#1c1b1a;font-weight:600}#mode-hint{margin-bottom:4px;padding:10px 12px}#info{border-top:1px solid var(--line);margin-top:6px;padding:12px 12px 4px}#wall-sheet h2{padding:2px 4px 12px}#walls{grid-template-columns:repeat(3,1fr);gap:10px;display:grid}#walls button{font-size:14px}#walls img{aspect-ratio:5/6;object-fit:cover;border-radius:12px;width:100%;margin-bottom:5px;display:block}.pair{grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;display:grid}.pair .item{background:var(--press);justify-content:center;position:relative}.pair input{opacity:0;width:100%;font-size:0;position:absolute;inset:0}#share-sheet{text-align:center}#share-image{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;border-radius:10px;max-width:100%;max-height:46vh;margin:0 auto;display:block}#share-image:not([src]){visibility:hidden;height:40vh}#share-hint{margin:10px 0}#share-sheet .item{justify-content:center;margin-top:4px}#gallery{z-index:4;background:#1c1b1a;flex-direction:column;display:flex;position:absolute;inset:0}#gallery header{padding:calc(var(--top) + 10px) 16px 8px;justify-content:space-between;align-items:center;display:flex}#gallery header button{height:46px;margin-right:-12px;padding:0 12px;font-weight:600}#pieces{touch-action:pan-y;overscroll-behavior:contain;min-height:0;padding:4px 16px calc(var(--bottom) + 24px);flex:1;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start;gap:16px 14px;display:grid;overflow-y:auto}.piece img,.piece .open{border-radius:12px;width:100%;display:block}.piece img{aspect-ratio:3/4;object-fit:cover;background:#2c2a28}.piece time{color:var(--soft);padding:7px 2px 0;font-size:14px;display:block}.piece div{justify-content:space-between;margin:0 -6px;display:flex}.piece div button{height:44px;padding:0 8px;font-size:14px}.danger{color:#ff9a8f}#pieces>p{text-align:center;color:var(--soft);grid-column:1/-1;padding:30% 20px}#toast{left:50%;top:calc(var(--top) + 12px);z-index:6;background:var(--panel);text-align:center;pointer-events:none;border-radius:14px;width:max-content;max-width:calc(100% - 32px);padding:11px 16px;font-size:15px;position:absolute;transform:translate(-50%)}#error{z-index:9;text-align:center;background:#1c1b1a;place-items:center;padding:32px;line-height:1.45;display:grid;position:absolute;inset:0}@media (max-width:350px){#bar button{width:40px}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="wall" aria-label="Wand zum Besprayen"></canvas>
-<output id="stats" hidden></output>
-<p id="hint">Mit dem Finger sprayen</p>
+
 <div id="bar" role="toolbar" aria-label="Werkzeuge">
+  <button id="color-button" type="button" aria-label="Farbe wählen"><i></i></button>
+  <button id="cap-button" type="button" aria-label="Cap wählen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20.5V12a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 12v8.5zM9.8 10.5V7h4.400v3.5"/><path d="M17.5 7.5h.01M20 5.5h.01M20.3 8.5h.01M17.7 4.5h.01"/></svg>
+  </button>
+  <label id="distance">
+    <i class="near"></i>
+    <input id="range" type="range" min="0" max="100" aria-label="Abstand zur Wand">
+    <i class="far"></i>
+  </label>
   <button id="undo" type="button" aria-label="Rückgängig" disabled>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4.5 9.5 9 14M5 9.5h9a5 5 0 0 1 0 10h-3"/></svg>
   </button>
-  <label id="distance">
-    <span>Nah</span>
-    <input id="range" type="range" min="0" max="100" value="35" aria-label="Abstand zur Wand">
-    <span>Weit</span>
-  </label>
-  <button id="clear" type="button" aria-label="Wand leeren" disabled>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 10.5v5.5M13.5 10.5v5.5"/></svg>
+  <button id="redo" type="button" aria-label="Wiederholen" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4.5 4.5L15 14M19 9.5h-9a5 5 0 0 0 0 10h3"/></svg>
+  </button>
+  <button id="menu-button" type="button" aria-label="Menü">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg>
   </button>
 </div>
+
+<div id="shade" hidden></div>
+
+<section class="sheet" id="color-sheet" role="dialog" aria-label="Farbe" hidden>
+  <div id="palette"></div>
+  <div class="row">
+    <div id="recent" aria-label="Zuletzt benutzt"></div>
+    <label id="custom">Eigene Farbe<input id="custom-color" type="color"></label>
+  </div>
+</section>
+
+<section class="sheet" id="cap-sheet" role="dialog" aria-label="Cap" hidden><div id="caps"></div></section>
+
+<section class="sheet" id="menu-sheet" role="dialog" aria-label="Menü" hidden>
+  <div class="segments" role="radiogroup" aria-label="Modus">
+    <button type="button" role="radio" data-mode="easy">Easy</button>
+    <button type="button" role="radio" data-mode="pro">Pro</button>
+  </div>
+  <p id="mode-hint"></p>
+  <button class="item" id="share-button" type="button">Bild teilen</button>
+  <button class="item" id="gallery-button" type="button">Meine Pieces</button>
+  <button class="item" id="wall-button" type="button">Neue Wand</button>
+  <button class="item" id="reset-view" type="button">Ganze Wand zeigen</button>
+  <button class="item" id="clear" type="button">Wand leeren</button>
+  <p id="info"></p>
+</section>
+
+<section class="sheet" id="wall-sheet" role="dialog" aria-label="Neue Wand" hidden>
+  <h2>Neue Wand</h2>
+  <div id="walls"></div>
+  <div class="pair">
+    <label class="item">Aus Fotos<input id="photo-library" type="file" accept="image/*"></label>
+    <label class="item">Kamera<input id="photo-camera" type="file" accept="image/*" capture="environment"></label>
+  </div>
+</section>
+
+<section class="sheet" id="share-sheet" role="dialog" aria-label="Bild teilen" hidden>
+  <img id="share-image" alt="Dein Piece als Bild">
+  <p id="share-hint"></p>
+  <button class="primary" id="share-now" type="button" disabled>Teilen</button>
+  <a class="item" id="download" hidden>Bild herunterladen</a>
+</section>
+
+<section id="gallery" role="dialog" aria-label="Meine Pieces" hidden>
+  <header><h2>Meine Pieces</h2><button id="gallery-close" type="button">Fertig</button></header>
+  <div id="pieces"></div>
+</section>
+
+<p id="toast" role="status" hidden></p>
 <div id="error" role="alert" hidden></div>
-<script type="module">function e(e,t,n){let r=e.createProgram();for(let[i,a]of[[e.VERTEX_SHADER,t],[e.FRAGMENT_SHADER,n]]){let t=e.createShader(i);if(e.shaderSource(t,`#version 300 es
-precision highp float;
-precision highp sampler2D;
-${a}`),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS)&&!e.isContextLost())throw Error(e.getShaderInfoLog(t)??`Shader-Fehler`);e.attachShader(r,t),e.deleteShader(t)}if(e.linkProgram(r),!e.getProgramParameter(r,e.LINK_STATUS)&&!e.isContextLost())throw Error(e.getProgramInfoLog(r)??`Shader-Fehler`);return r}function t(e,t,n,r){let i=e.createTexture();e.bindTexture(e.TEXTURE_2D,i),e.texStorage2D(e.TEXTURE_2D,1,r,t,n),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE);let a=e.createFramebuffer();return e.bindFramebuffer(e.FRAMEBUFFER,a),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,i,0),e.clearColor(0,0,0,0),e.clear(e.COLOR_BUFFER_BIT),{texture:i,framebuffer:a}}function n(e){let t=e>>>0;return()=>{t=t+0x6d2b79f5>>>0;let e=t;return e=Math.imul(e^e>>>15,e|1),(((e^=e+Math.imul(e^e>>>7,e|61))^e>>>14)>>>0)/4294967296}}var r=(e,t,n)=>e+(t-e)*n,i=5,a=.022,o=(e,t)=>1/(1+1/(2*Math.PI*e*t)),s=class{sink;random;radius;falloff;densityPerPass;densityPerSecond;dropletsPerRadius;raw=null;filtered=null;previousMiddle=null;speed=0;dropletDebt=0;constructor(e,t){this.sink=t;let i=e.distance;this.random=n(e.seed),this.radius=20*6**i,this.falloff=r(3.2,1.9,Math.sqrt(i)),this.densityPerPass=r(3.4,.7,i**.8),this.densityPerSecond=r(3.2,.9,i),this.dropletsPerRadius=r(16,90,i)}add(e,t,n){if(!this.raw||!this.filtered){let r={x:e,y:t,t:n};this.raw=this.filtered=this.previousMiddle=r;for(let n=0;n<4;n++)this.emit(e,t,this.radius*.12,.012);return}let s=Math.max(.001,(n-this.raw.t)/1e3),c=Math.hypot(e-this.raw.x,t-this.raw.y)/s;this.speed+=(c-this.speed)*o(12,s);let l=o(i+a*this.speed,s),u={x:r(this.filtered.x,e,l),y:r(this.filtered.y,t,l),t:n};this.raw={x:e,y:t,t:n};let d=((e,t)=>({x:(e.x+t.x)/2,y:(e.y+t.y)/2,t:(e.t+t.t)/2}))(this.filtered,u);this.curve(this.previousMiddle,this.filtered,d),this.previousMiddle=d,this.filtered=u}end(){this.filtered&&this.previousMiddle&&this.curve(this.previousMiddle,this.filtered,this.filtered)}curve(e,t,n){let r=(Math.hypot(n.x-e.x,n.y-e.y)+Math.hypot(t.x-e.x,t.y-e.y)+Math.hypot(n.x-t.x,n.y-t.y))/2,i=Math.min(.05,Math.max(0,n.t-e.t)/1e3),a=Math.max(1,Math.ceil(r/(this.radius*.2)));for(let o=0;o<a;o++){let s=(o+this.random())/a,c=1-s;this.emit(c*c*e.x+2*c*s*t.x+s*s*n.x,c*c*e.y+2*c*s*t.y+s*s*n.y,r/a,i/a)}}emit(e,t,n,r){let{random:i,radius:a,sink:o}=this,s=this.densityPerPass*n/(a*1.2)+this.densityPerSecond*r;for(o.mist(e,t,a,s,this.falloff,i(),i()),this.dropletDebt+=this.dropletsPerRadius*(n/a+r*1.5);this.dropletDebt>=1;){this.dropletDebt--;let n=i()*Math.PI*2,r=i()<.6?Math.sqrt(-Math.log(1-i()*.98))*.72:1-Math.log(1-i()*.97)*.5,s=.7+i()**5*2.1;o.droplet(e+Math.cos(n)*r*a,t+Math.sin(n)*r*a,s,.4+i()*.5)}}},c=`
+<script type="module">var i={skinny:{name:`Skinny`,hint:`Dünn und klar`,radius:[6,30],falloff:[3.4,2.1],pass:[3.6,1],hold:[3,1],droplets:[5,26],overspray:.3,dropletSize:1.2,aspect:1,sputter:0},fat:{name:`Fat`,hint:`Breit und satt`,radius:[15,74],falloff:[3.2,1.9],pass:[3.4,.8],hold:[3.2,.9],droplets:[14,80],overspray:.4,dropletSize:1.9,aspect:1,sputter:0},soft:{name:`Soft`,hint:`Weicher Nebel`,radius:[30,120],falloff:[1.5,1.3],pass:[.85,.3],hold:[1,.4],droplets:[26,110],overspray:.3,dropletSize:.7,aspect:1,sputter:0},calligraphy:{name:`Calligraphy`,hint:`Flach, wie eine Feder`,radius:[17,60],falloff:[4.5,2.6],pass:[3.6,1.2],hold:[3,1],droplets:[5,24],overspray:.25,dropletSize:1.2,aspect:.16,sputter:0},spucker:{name:`Spucker`,hint:`Verstopft, spritzt`,radius:[11,56],falloff:[2.3,1.6],pass:[2.4,.8],hold:[2.4,.9],droplets:[16,70],overspray:.62,dropletSize:5.2,aspect:1,sputter:1}},t=Object.keys(i),n=`
 uniform vec2 size;
+uniform float zoom;
 layout(location=0) out vec4 outWall;
 layout(location=1) out vec4 outRelief;
 
@@ -52,21 +113,33 @@ float fbm(vec2 p) {
   for (int i = 0; i < 5; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 17.3; a *= 0.5; }
   return v;
 }
-
+// Abstand zum Rand eines Rechtecks mit runden Ecken, innen negativ
+float box(vec2 q, vec2 halfSize, float corner) {
+  vec2 d = abs(q) - halfSize + corner;
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - corner;
+}
+`,r=`
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) * zoom;
+  float h = height(p);
+  float hx = height(p + vec2(1.3, 0)) - height(p - vec2(1.3, 0));
+  float hy = height(p + vec2(0, 1.3)) - height(p - vec2(0, 1.3));
+  // Licht von links oben, dazu Schlagschatten vorstehender Teile
+  float light = 1.0 + clamp(hx * 0.42 + hy * 0.72, -0.36, 0.24);
+  light *= 1.0 - 0.42 * smoothstep(0.1, 0.6, height(p - vec2(2.5, 5.0)) - h);
+  float grain = 0.965 + 0.07 * hash(p);
+  float wide = glow(p);
+  outWall = vec4(albedo(p) * light * wide * grain, 1.0);
+  outRelief = vec4(clamp(light * grain * mix(1.0, wide, 0.65) * 0.5, 0.0, 1.0), clamp(grip(p, h), 0.0, 1.0), 0.0, 1.0);
+}`,e=e=>n+e+r,a={brick:{name:`Backstein`,fragment:e(`
 const vec2 BRICK = vec2(158.0, 52.0);
-const float JOINT = 5.5;
-
 // x = Höhe, y = 1 auf dem Stein und 0 in der Fuge, zw = Nummer des Steins
 vec4 brick(vec2 p) {
   p += (vec2(noise(p * 0.03), noise(p * 0.03 + 40.0)) - 0.5) * 5.0;
   float row = floor(p.y / BRICK.y);
   p.x += mod(row, 2.0) * BRICK.x * 0.5 + (hash(vec2(row, 7.0)) - 0.5) * 9.0;
   vec2 id = vec2(floor(p.x / BRICK.x), row);
-  vec2 q = abs(fract(p / BRICK) - 0.5) * BRICK;
-  vec2 edge = BRICK * 0.5 - JOINT + (hash(id + 3.0) - 0.5) * 2.0 - q;
-  float corner = 5.0;
-  vec2 c = max(corner - edge, 0.0);
-  float d = min(max(corner - edge.x, corner - edge.y), 0.0) + length(c) - corner;
+  float d = box((fract(p / BRICK) - 0.5) * BRICK, BRICK * 0.5 - 5.5 + (hash(id + 3.0) - 0.5) * 2.0, 5.0);
   d += (noise(p * 0.16) - 0.5) * 3.4 + (noise(p * 0.45) - 0.5) * 1.5;
   float stone = 1.0 - smoothstep(-2.2, 1.6, d);
   float pits = smoothstep(0.66, 0.82, noise(p * 0.21 + id * 5.0)) * 0.17;
@@ -74,19 +147,11 @@ vec4 brick(vec2 p) {
   float mortar = 0.16 + 0.13 * fbm(p * 0.22) + 0.07 * noise(p * 0.8);
   return vec4(mix(mortar, surface, stone), stone, id);
 }
-
-void main() {
-  vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+float height(vec2 p) { return brick(p).x; }
+float grip(vec2 p, float h) { return h * 1.15; }
+float glow(vec2 p) { return (0.84 + 0.32 * fbm(p * vec2(0.007, 0.0028))) * 0.97; }
+vec3 albedo(vec2 p) {
   vec4 b = brick(p);
-  float hx = brick(p + vec2(1.3, 0)).x - brick(p - vec2(1.3, 0)).x;
-  float hy = brick(p + vec2(0, 1.3)).x - brick(p - vec2(0, 1.3)).x;
-  // Licht von links oben
-  float light = 1.0 + clamp(hx * 0.42 + hy * 0.72, -0.36, 0.24);
-  // Schlagschatten der oberen Steinkante in der Fuge
-  float shadow = max(0.0, brick(p - vec2(2.5, 5.0)).x - b.x);
-  light *= 1.0 - 0.42 * smoothstep(0.1, 0.6, shadow);
-  light *= mix(0.88, 1.0, b.y);
-
   float pick = hash(b.zw + 11.0), tone = hash(b.zw + 23.0);
   vec3 stone = mix(vec3(0.46, 0.245, 0.19), vec3(0.565, 0.325, 0.25), pick);
   stone = mix(stone, vec3(0.33, 0.185, 0.16), smoothstep(0.8, 1.0, tone) * 0.75);
@@ -94,65 +159,206 @@ void main() {
   stone *= 0.82 + 0.36 * fbm(p * 0.045 + b.zw * 3.0);
   stone = mix(stone, vec3(0.70, 0.62, 0.56), smoothstep(0.60, 0.85, fbm(p * 0.02 + 5.0)) * 0.5);
   vec3 mortar = vec3(0.57, 0.54, 0.50) * (0.76 + 0.36 * fbm(p * 0.12));
-  vec3 color = mix(mortar, stone, b.y);
-
-  float weather = 0.84 + 0.32 * fbm(p * vec2(0.007, 0.0028));
-  float vignette = 1.0 - 0.16 * smoothstep(0.35, 0.95, length((p / size - 0.5) * vec2(0.9, 1.15)));
-  float grain = 0.965 + 0.07 * hash(p);
-  outWall = vec4(color * light * weather * vignette * grain, 1.0);
-  outRelief = vec4(clamp(light * grain * mix(1.0, weather * vignette, 0.6) * 0.5, 0.0, 1.0), clamp(b.x * 1.15, 0.0, 1.0), 0.0, 1.0);
-}`,l=`
-void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0, 0, 1); }`,u=`
+  return mix(mortar, stone, b.y) * mix(0.88, 1.0, b.y);
+}`)},concrete:{name:`Beton`,fragment:e(`
+const vec2 PANEL = vec2(610.0, 470.0);
+vec2 inPanel(vec2 p) { return (fract((p + vec2(150.0, 60.0)) / PANEL) - 0.5) * PANEL; }
+// Abstand zum nächsten Ankerloch der Schalung
+float anchor(vec2 p) { return length(abs(inPanel(p)) - vec2(185.0, 130.0)); }
+float height(vec2 p) {
+  float h = 0.74 + 0.11 * fbm(p * 0.018) + 0.05 * noise(p * 0.32) + 0.03 * noise(p * 0.9);
+  // Luftblasen
+  vec2 cell = floor(p / 23.0);
+  vec2 center = (cell + 0.25 + 0.5 * vec2(hash(cell), hash(cell + 91.0))) * 23.0;
+  float pore = hash(cell + 33.0);
+  float radius = pore > 0.7 ? 1.0 + pow(hash(cell + 57.0), 3.0) * 4.5 : 0.0;
+  h -= 0.32 * (1.0 - smoothstep(radius * 0.55, radius + 0.8, length(p - center))) * step(0.5, radius);
+  // Schalungsfugen
+  vec2 e = PANEL * 0.5 - abs(inPanel(p)) + (noise(p * 0.07) - 0.5) * 1.6;
+  h -= 0.36 * (1.0 - smoothstep(1.0, 3.6, min(e.x, e.y)));
+  h -= 0.5 * (1.0 - smoothstep(9.0, 12.5, anchor(p)));
+  return h;
+}
+float grip(vec2 p, float h) { return h * 1.05; }
+float glow(vec2 p) {
+  float streak = fbm(vec2(p.x * 0.05, p.y * 0.0025));
+  return 0.80 + 0.22 * fbm(p * 0.004) + 0.17 * streak;
+}
+vec3 albedo(vec2 p) {
+  vec2 id = floor((p + vec2(150.0, 60.0)) / PANEL);
+  vec3 c = mix(vec3(0.60, 0.595, 0.575), vec3(0.70, 0.69, 0.665), hash(id + 4.0));
+  c *= 0.86 + 0.28 * fbm(p * 0.03);
+  c = mix(c, vec3(0.50, 0.47, 0.42), smoothstep(0.55, 0.8, fbm(p * vec2(0.014, 0.005) + 9.0)) * 0.45);
+  return c * mix(0.62, 1.0, smoothstep(8.0, 12.0, anchor(p)));
+}`)},shutter:{name:`Rolltor`,fragment:e(`
+const float SLAT = 62.0;
+float height(vec2 p) {
+  float bend = (noise(p * vec2(0.012, 0.03)) - 0.5) * 2.0;
+  float y = fract((p.y + bend) / SLAT);
+  // gewölbte Lamelle mit schmaler, tiefer Kante
+  float curve = pow(max(sin(y * 3.14159), 0.0), 0.5);
+  float h = 0.24 + 0.58 * curve;
+  h -= 0.18 * (1.0 - smoothstep(0.0, 0.05, min(y, 1.0 - y)));
+  h -= 0.05 * smoothstep(0.62, 0.8, fbm(p * 0.025 + 3.0));
+  return h + 0.018 * noise(p * 0.7);
+}
+float grip(vec2 p, float h) { return 0.35 + h * 0.75; }
+float glow(vec2 p) {
+  float y = fract(p.y / SLAT);
+  float shade = mix(1.10, 0.72, smoothstep(0.08, 0.96, y));
+  return shade * (0.86 + 0.26 * fbm(vec2(p.x * 0.012, p.y * 0.0022)));
+}
+vec3 albedo(vec2 p) {
+  vec3 c = vec3(0.60, 0.635, 0.645) * (0.92 + 0.14 * fbm(p * vec2(0.012, 0.2)));
+  float y = fract(p.y / SLAT);
+  float dirt = smoothstep(0.45, 0.85, fbm(vec2(p.x * 0.045, p.y * 0.004) + 2.0));
+  c = mix(c, vec3(0.36, 0.35, 0.33), dirt * 0.5);
+  float rust = smoothstep(0.60, 0.78, fbm(p * vec2(0.02, 0.05) + 31.0)) * smoothstep(0.45, 1.0, y);
+  c = mix(c, vec3(0.44, 0.27, 0.17), rust * 0.75);
+  float scratch = smoothstep(0.93, 0.97, noise(vec2(p.x * 0.02 + p.y * 0.004, p.y * 0.9)));
+  return mix(c, vec3(0.80, 0.82, 0.82), scratch * 0.22);
+}`)},wagon:{name:`Güterwagen`,fragment:e(`
+const float RIB = 236.0;
+const float SHEET = 640.0;
+float ribEdge(vec2 p) { return abs(fract(p.x / RIB + 0.25) - 0.5) * RIB; }
+float seam(vec2 p) { return abs(fract(p.y / SHEET + 0.62) - 0.5) * SHEET; }
+float height(vec2 p) {
+  float rib = 1.0 - smoothstep(16.5, 20.0, ribEdge(p));
+  float h = 0.38 + 0.50 * rib;
+  // Blech beult sich leicht zwischen den Rippen
+  h += 0.10 * fbm(p * 0.008) + 0.02 * noise(p * 0.6);
+  float s = seam(p);
+  h -= 0.16 * (1.0 - smoothstep(1.5, 4.0, s)) * (1.0 - rib);
+  // Nieten auf den Rippen und entlang der Naht
+  vec2 a = vec2(ribEdge(p) - 8.0, (fract(p.y / 46.0) - 0.5) * 46.0);
+  vec2 b = vec2((fract(p.x / 39.3) - 0.5) * 39.3, s - 13.0);
+  float rivet = max(1.0 - smoothstep(2.6, 5.4, length(a)), (1.0 - smoothstep(2.6, 5.4, length(b))) * (1.0 - rib));
+  h += 0.17 * rivet;
+  h -= 0.13 * smoothstep(0.60, 0.72, fbm(p * 0.045 + 8.0)) * noise(p * 0.4);
+  return h;
+}
+float grip(vec2 p, float h) { return 0.45 + h * 0.65; }
+float glow(vec2 p) {
+  float x = fract(p.x / RIB + 0.25) - 0.5;
+  // Schatten rechts neben der Rippe, Glanzkante links
+  float side = 1.0 - 0.26 * smoothstep(0.17, 0.085, x) * step(0.085, x) + 0.16 * smoothstep(0.02, 0.0, abs(x + 0.07));
+  return side * (0.82 + 0.34 * fbm(vec2(p.x * 0.02, p.y * 0.002)));
+}
+vec3 albedo(vec2 p) {
+  vec3 c = vec3(0.45, 0.255, 0.215) * (0.86 + 0.28 * fbm(p * 0.02));
+  c = mix(c, vec3(0.50, 0.37, 0.33), smoothstep(0.5, 0.8, fbm(p * vec2(0.012, 0.004) + 4.0)) * 0.55);
+  float rust = smoothstep(0.58, 0.70, fbm(p * 0.045 + 8.0));
+  c = mix(c, mix(vec3(0.27, 0.135, 0.085), vec3(0.56, 0.30, 0.15), noise(p * 0.18)), rust * 0.85);
+  float run = smoothstep(0.62, 0.8, fbm(vec2(p.x * 0.09, p.y * 0.005) + 12.0));
+  return mix(c, vec3(0.36, 0.20, 0.13), run * 0.45);
+}`)},underpass:{name:`Unterführung`,fragment:e(`
+const vec2 TILE = vec2(96.0, 96.0);
+// x = Höhe, y = 1 auf der Kachel, zw = Nummer
+vec4 tile(vec2 p) {
+  vec2 id = floor(p / TILE);
+  float d = box((fract(p / TILE) - 0.5) * TILE, TILE * 0.5 - 2.6, 4.0) + (noise(p * 0.25) - 0.5) * 0.8;
+  float chipped = step(0.955, hash(id + 71.0));
+  d += chipped * 16.0 * smoothstep(0.45, 0.75, noise(p * 0.05 + id));
+  float on = 1.0 - smoothstep(-1.6, 0.9, d);
+  vec2 tilt = (vec2(hash(id + 5.0), hash(id + 6.0)) - 0.5) * 0.0012;
+  float h = 0.80 + dot(p - (id + 0.5) * TILE, tilt) + 0.02 * noise(p * 0.12);
+  return vec4(mix(0.30 + 0.10 * noise(p * 0.7), h, on), on, id);
+}
+float height(vec2 p) { return tile(p).x; }
+float grip(vec2 p, float h) { return 0.22 + h * 0.85; }
+float glow(vec2 p) {
+  // Lampen an der Decke, unten sammelt sich Schmutz
+  float x = (fract(p.x / 760.0 + 0.12) - 0.5) * 760.0;
+  float lamp = exp(-pow(length(vec2(x * 1.15, (p.y - 140.0) * 0.52)) / 460.0, 2.0));
+  float floorDirt = smoothstep(1250.0, 2050.0, p.y + 160.0 * fbm(p * 0.01));
+  return (0.70 + 0.40 * lamp) * (1.0 - 0.24 * floorDirt) * (0.90 + 0.18 * fbm(p * 0.006));
+}
+vec3 albedo(vec2 p) {
+  vec4 t = tile(p);
+  vec3 c = mix(vec3(0.80, 0.79, 0.72), vec3(0.87, 0.865, 0.80), hash(t.zw + 2.0));
+  c = mix(c, vec3(0.70, 0.70, 0.62), step(0.88, hash(t.zw + 15.0)) * 0.7);
+  // Farbband aus dunklen Kacheln
+  float row = mod(t.w, 21.0);
+  c = mix(c, vec3(0.26, 0.36, 0.36), step(15.5, row) * step(row, 16.5));
+  c *= 0.90 + 0.16 * fbm(p * 0.05);
+  float run = smoothstep(0.6, 0.85, fbm(vec2(p.x * 0.05, p.y * 0.003) + 7.0));
+  c = mix(c, vec3(0.50, 0.44, 0.33), run * 0.4);
+  return mix(vec3(0.42, 0.40, 0.36), c, t.y);
+}`)}},o=Object.keys(a),s=`
+uniform sampler2D photo;
+uniform vec2 size;
+layout(location=0) out vec4 outWall;
+layout(location=1) out vec4 outRelief;
+float brightness(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+void main() {
+  vec2 uv = gl_FragCoord.xy / size;
+  vec3 c = texture(photo, uv).rgb;
+  float here = brightness(c) + 0.04;
+  float around = brightness(textureLod(photo, uv, 5.0).rgb) + 0.04;
+  float overall = brightness(textureLod(photo, vec2(0.5), 20.0).rgb) + 0.04;
+  float detail = clamp(here / around, 0.45, 1.5);
+  float shadow = clamp(around / overall, 0.45, 1.25);
+  outWall = vec4(c, 1.0);
+  outRelief = vec4(clamp(pow(detail, 0.85) * mix(1.0, shadow, 0.55) * 0.5, 0.0, 1.0), clamp(0.8 + (detail - 1.0) * 1.1, 0.25, 1.0), 0.0, 1.0);
+}`,c=[`#0f0f10`,`#4a4c4f`,`#9a9da0`,`#f7f6f2`,`#5a3524`,`#c79a6b`,`#7d1020`,`#d81e2c`,`#ff6a5c`,`#f0560f`,`#ff9a1f`,`#ffd21a`,`#f6ee7a`,`#0e5a34`,`#1fa04a`,`#9bd62f`,`#0c6f78`,`#12a8b8`,`#8fdcec`,`#123a8c`,`#2a6ff0`,`#5b2a9c`,`#a45be0`,`#f05fa8`],l=`sprayer-einstellungen`,u={color:`#12a8b8`,recent:[],cap:`fat`,mode:`easy`,distance:.3},d=e=>typeof e==`string`&&/^#[0-9a-f]{6}$/.test(e);function f(e){try{localStorage.setItem(l,JSON.stringify(e))}catch{}}function p(e,t,n){let r=e.createProgram();for(let[i,a]of[[e.VERTEX_SHADER,t],[e.FRAGMENT_SHADER,n]]){let t=e.createShader(i);if(e.shaderSource(t,`#version 300 es
+precision highp float;
+precision highp sampler2D;
+${a}`),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS)&&!e.isContextLost())throw Error(e.getShaderInfoLog(t)??`Shader-Fehler`);e.attachShader(r,t),e.deleteShader(t)}if(e.linkProgram(r),!e.getProgramParameter(r,e.LINK_STATUS)&&!e.isContextLost())throw Error(e.getProgramInfoLog(r)??`Shader-Fehler`);return r}function m(e,t,n,r){let i=e.createTexture();e.bindTexture(e.TEXTURE_2D,i),e.texStorage2D(e.TEXTURE_2D,1,r,t,n),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE);let a=e.createFramebuffer();return e.bindFramebuffer(e.FRAMEBUFFER,a),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,i,0),e.clearColor(0,0,0,0),e.clear(e.COLOR_BUFFER_BIT),{texture:i,framebuffer:a,width:t,height:n}}function h(e,t){e.deleteFramebuffer(t.framebuffer),e.deleteTexture(t.texture)}function g(e){let t=e>>>0;return()=>{t=t+0x6d2b79f5>>>0;let e=t;return e=Math.imul(e^e>>>15,e|1),(((e^=e+Math.imul(e^e>>>7,e|61))^e>>>14)>>>0)/4294967296}}var _=(e,t,n)=>e+(t-e)*n,v=5,y=.022,b=900,x={easy:4.6,pro:14},S=Math.SQRT1_2,C=(e,t)=>1/(1+1/(2*Math.PI*e*t)),w=class{sink;random;cap;color;pro;radius;falloff;pass;hold;droplets;spacing;raw=null;filtered=null;previousMiddle=null;speed=0;dropletDebt=0;wetness=0;dripLimit;sputterLeft=0;flow=1;constructor(e,t){this.sink=t;let n=this.cap=i[e.cap],r=e.distance;this.random=g(e.seed),this.color=e.color,this.pro=e.mode===`pro`,this.radius=n.radius[0]*(n.radius[1]/n.radius[0])**+r,this.falloff=_(...n.falloff,Math.sqrt(r)),this.pass=_(...n.pass,r**.8),this.hold=_(...n.hold,r),this.droplets=_(...n.droplets,r),this.spacing=Math.max(.8,this.radius*.2*Math.max(n.aspect,.25)),this.dripLimit=this.nextDripLimit(e.mode)}add(e,t,n){if(!this.raw||!this.filtered){this.raw=this.filtered=this.previousMiddle={x:e,y:t,t:n};for(let n=0;n<4;n++)this.emit(e,t,this.pro?0:this.radius*.12,this.pro?.004:.012,1,0);return}let r=Math.max(.001,(n-this.raw.t)/1e3),i=Math.hypot(e-this.raw.x,t-this.raw.y)/r;this.speed+=(i-this.speed)*C(12,r);let a=this.pro?1:C(v+y*this.speed,r),o={x:_(this.filtered.x,e,a),y:_(this.filtered.y,t,a),t:n};this.raw={x:e,y:t,t:n};let s=((e,t)=>({x:(e.x+t.x)/2,y:(e.y+t.y)/2,t:(e.t+t.t)/2}))(this.filtered,o);this.curve(this.previousMiddle,this.filtered,s),this.previousMiddle=s,this.filtered=o}end(){this.filtered&&this.previousMiddle&&this.curve(this.previousMiddle,this.filtered,this.filtered)}curve(e,t,n){let r=Math.hypot(n.x-e.x,n.y-e.y),i=(r+Math.hypot(t.x-e.x,t.y-e.y)+Math.hypot(n.x-t.x,n.y-t.y))/2,a=Math.min(.1,Math.max(0,n.t-e.t)/1e3),o=Math.max(1,Math.ceil(i/this.spacing)),s=r>0?(n.x-e.x)/r:1,c=r>0?(n.y-e.y)/r:0;for(let r=0;r<o;r++){let l=(r+this.random())/o,u=1-l;this.emit(u*u*e.x+2*u*l*t.x+l*l*n.x,u*u*e.y+2*u*l*t.y+l*l*n.y,i/o,a/o,s,c)}}emit(e,t,n,r,i,a){let{random:o,cap:s,sink:c,color:l}=this,u=this.radius,d=(i-a)*S,f=(i+a)*S,p=1.2*u/Math.hypot(d,f/s.aspect),m;this.pro?(u*=_(1.12,.72,Math.min(1,this.speed/2600)),this.speed>60&&(r=Math.min(n/this.speed,r*4)),m=this.pass*b*r/(1.2*u*Math.sqrt(s.aspect))):m=this.pass*n/p+this.hold*r,s.sputter&&(this.sputterLeft-=n/u+r*9,this.sputterLeft<=0&&(this.sputterLeft=.25+o()*1.5,this.flow=o()<.3?.04:.35+o()*1.5,o()<.4&&this.splatter(e,t,u)),m*=this.flow,u*=.7+o()*.5,e+=(o()-.5)*u*.5,t+=(o()-.5)*u*.5),c.mist({x:e,y:t,radius:u,density:m,falloff:this.falloff,aspect:s.aspect,noiseX:o(),noiseY:o(),color:l});let h=this.pro?b*r/u:n/u+r*1.5;for(this.dropletDebt+=this.droplets*h*(s.sputter?.3+this.flow:1);this.dropletDebt>=1;){this.dropletDebt--;let n=o()*Math.PI*2,r=u*(o()>=s.overspray?Math.sqrt(-Math.log(1-o()*.98))*.72:1-Math.log(1-o()*.97)*.5),i=Math.cos(n)*r,a=Math.sin(n)*r*Math.max(s.aspect,.3);c.droplet(e+(i+a)*S,t+(a-i)*S,.65+o()**5*s.dropletSize,.4+o()*.5,l)}this.wetness=this.wetness*Math.exp(-n/(this.pro?u*.8:p*.67))+m,this.wetness>this.dripLimit&&this.startDrip(e,t,u)}nextDripLimit(e){return x[e]*(.8+this.random()*.7)}startDrip(e,t,n){let{random:r}=this;this.wetness*=.12,this.dripLimit=this.nextDripLimit(this.pro?`pro`:`easy`);let i=Math.min(1,.45+n/60);this.sink.drip({x:e+(r()-.5)*n*(this.cap.aspect<1?.5:1),y:t+n*.25*this.cap.aspect,width:(1.5+r()*1.7)*i,length:(this.pro?90:50)*(.5+r()*r()*3.2),phase:r()*6.28,color:this.color})}splatter(e,t,n){let{random:r}=this,i=2+Math.floor(r()*5);for(let a=0;a<i;a++){let i=r()*6.28,a=n*(.4+r()*2.4);this.sink.droplet(e+Math.cos(i)*a,t+Math.sin(i)*a,1.2+r()*r()*5,.92,this.color)}}},T=`
+void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0, 0, 1); }`,E=`
 layout(location=0) in vec4 stamp;  // x, y, Radius, Dichte
-layout(location=1) in vec3 grain;  // Abfall, Versatz im Rauschen
+layout(location=1) in vec4 grain;  // Abfall, Seitenverhältnis, Versatz im Rauschen
+layout(location=2) in vec3 paint;
 uniform vec2 size;
 out vec2 local; out vec2 noiseUv;
-flat out float density; flat out float falloff;
-const float EXTENT = 2.6;
+flat out float density; flat out float falloff; flat out vec3 color;
 void main() {
-  vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
-  local = corner * EXTENT;
-  density = stamp.w; falloff = grain.x;
-  vec2 p = stamp.xy + local * stamp.z;
-  noiseUv = p / 256.0 + grain.yz;
+  local = (vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0) * 2.6;
+  density = stamp.w; falloff = grain.x; color = paint;
+  vec2 q = local * vec2(1.0, grain.y);
+  if (grain.y < 1.0) q = mat2(0.7071, 0.7071, -0.7071, 0.7071) * q;
+  vec2 p = stamp.xy + q * stamp.z;
+  noiseUv = p / 256.0 + grain.zw;
   gl_Position = vec4(p / size * 2.0 - 1.0, 0, 1);
-}`,d=`
+}`,D=`
 in vec2 local; in vec2 noiseUv;
-flat in float density; flat in float falloff;
-uniform sampler2D noiseMap; uniform vec3 color;
+flat in float density; flat in float falloff; flat in vec3 color;
+uniform sampler2D noiseMap;
 out vec4 outColor;
 void main() {
   float r = length(local);
   if (r > 2.6) discard;
-  float core = exp(-pow(r * 1.12, falloff));
+  float core = exp(-pow(r * 1.12, falloff)) * smoothstep(2.6, 2.0, r);
   float halo = 0.03 * exp(-r * r * 0.75) * smoothstep(2.6, 1.6, r);
   // Einzelne Pixel bekommen viel, die meisten wenig: das ergibt feines Korn mit gleichem Mittelwert.
-  float n = texture(noiseMap, noiseUv).r;
-  float speck = pow(n, 14.0) * 15.0;
+  float speck = pow(texture(noiseMap, noiseUv).r, 14.0) * 15.0;
   float a = 1.0 - exp(-density * (core + halo) * mix(1.0, speck, 0.92));
   outColor = vec4(color * a, a);
-}`,f=`
+}`,ee=`
 layout(location=0) in vec4 drop;  // x, y, Radius, Deckkraft
+layout(location=1) in vec3 paint;
 uniform vec2 size;
-flat out vec2 shape;
+flat out vec2 shape; flat out vec3 color;
 void main() {
-  shape = drop.zw;
+  shape = drop.zw; color = paint;
   gl_PointSize = ceil(drop.z * 2.0 + 2.0);
   gl_Position = vec4(drop.xy / size * 2.0 - 1.0, 0, 1);
-}`,p=`
-flat in vec2 shape;
-uniform vec3 color;
+}`,te=`
+flat in vec2 shape; flat in vec3 color;
 out vec4 outColor;
 void main() {
   float d = length(gl_PointCoord - 0.5) * ceil(shape.x * 2.0 + 2.0);
   float a = shape.y * clamp(shape.x + 0.5 - d, 0.0, 1.0);
   outColor = vec4(color * a, a);
-}`,m=`
+}`,ne=`
 uniform sampler2D wallMap, reliefMap, paintMap;
-uniform vec4 view;  // Skalierung und Versatz vom Bildschirm zur Arbeitsfläche
+uniform vec4 view;  // Versatz x und y, Skalierung, Höhe der Ausgabe (0 = Zeilen von oben nach unten)
+uniform vec2 size;
 out vec4 outColor;
 void main() {
-  vec2 uv = gl_FragCoord.xy * view.xy + view.zw;
+  vec2 screen = vec2(gl_FragCoord.x, view.w > 0.0 ? view.w - gl_FragCoord.y : gl_FragCoord.y);
+  vec2 p = (screen - view.xy) / view.z / size;
+  if (any(lessThan(p, vec2(0))) || any(greaterThan(p, vec2(1)))) { outColor = vec4(0.11, 0.106, 0.102, 1); return; }
+  vec2 uv = vec2(p.x, 1.0 - p.y);
   vec3 wall = texture(wallMap, uv).rgb;
   vec2 relief = texture(reliefMap, uv).rg;
   vec4 paint = texture(paintMap, uv);
@@ -160,9 +366,13 @@ void main() {
   // Vertiefungen und Fugen nehmen weniger Farbe an als vorstehende Stellen.
   float thickness = -log(max(1.0 - paint.a, 0.002));
   float cover = 1.0 - exp(-thickness * mix(0.42, 1.12, relief.g));
-  // Struktur und Schatten der Wand bleiben auf der Farbe sichtbar.
-  vec3 lit = color * relief.r * 2.0;
-  outColor = vec4(mix(wall, lit, cover * 0.97), 1);
-}`,h=7,g=4,_=512,v=4096,y=class{width;height;gl;mistProgram;dropletProgram;compositeProgram;emptyArray;mistArray;dropletArray;mistBuffer;dropletBuffer;noise;wall;relief;paint;base;target;color=[1,1,1];mistData=new Float32Array(_*h);dropletData=new Float32Array(v*g);mistCount=0;dropletCount=0;uniforms=new Map;constructor(e,t,n){this.width=t,this.height=n;let r=e.getContext(`webgl2`,{alpha:!1,antialias:!1,depth:!1,stencil:!1,powerPreference:`high-performance`});if(!r)throw Error(`WebGL2 fehlt`);this.gl=r,this.setup()}setup(){let{gl:r,width:i,height:a}=this;this.uniforms.clear(),this.mistCount=this.dropletCount=0;let o=function(e){if(!e.getExtension(`EXT_color_buffer_half_float`)&&!e.getExtension(`EXT_color_buffer_float`))return!1;let n=t(e,4,4,e.RGBA16F),r=e.checkFramebufferStatus(e.FRAMEBUFFER)===e.FRAMEBUFFER_COMPLETE&&e.getError()===e.NO_ERROR;return e.deleteFramebuffer(n.framebuffer),e.deleteTexture(n.texture),r}(r)?r.RGBA16F:r.RGBA8;this.mistProgram=e(r,u,d),this.dropletProgram=e(r,f,p),this.compositeProgram=e(r,l,m),this.emptyArray=r.createVertexArray(),this.mistArray=r.createVertexArray(),this.mistBuffer=r.createBuffer(),r.bindVertexArray(this.mistArray),r.bindBuffer(r.ARRAY_BUFFER,this.mistBuffer),r.bufferData(r.ARRAY_BUFFER,this.mistData.byteLength,r.STREAM_DRAW),r.enableVertexAttribArray(0),r.vertexAttribPointer(0,4,r.FLOAT,!1,28,0),r.vertexAttribDivisor(0,1),r.enableVertexAttribArray(1),r.vertexAttribPointer(1,3,r.FLOAT,!1,28,16),r.vertexAttribDivisor(1,1),this.dropletArray=r.createVertexArray(),this.dropletBuffer=r.createBuffer(),r.bindVertexArray(this.dropletArray),r.bindBuffer(r.ARRAY_BUFFER,this.dropletBuffer),r.bufferData(r.ARRAY_BUFFER,this.dropletData.byteLength,r.STREAM_DRAW),r.enableVertexAttribArray(0),r.vertexAttribPointer(0,4,r.FLOAT,!1,0,0);let s=n(1),c=new Uint8Array(65536).map(()=>s()*256);this.noise=r.createTexture(),r.bindTexture(r.TEXTURE_2D,this.noise),r.texImage2D(r.TEXTURE_2D,0,r.R8,256,256,0,r.RED,r.UNSIGNED_BYTE,c),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.NEAREST),this.paint=t(r,i,a,o),this.base=t(r,i,a,o),this.target=this.paint,this.wall=t(r,i,a,r.RGBA8),this.relief=t(r,i,a,r.RGBA8),this.drawWall()}uniform(e,t){let n=this.uniforms.get(e);return n||this.uniforms.set(e,n=new Map),n.has(t)||n.set(t,this.gl.getUniformLocation(e,t)),n.get(t)}drawWall(){let{gl:t}=this,n=e(t,l,c),r=t.createFramebuffer();t.bindFramebuffer(t.FRAMEBUFFER,r),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,this.wall.texture,0),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT1,t.TEXTURE_2D,this.relief.texture,0),t.drawBuffers([t.COLOR_ATTACHMENT0,t.COLOR_ATTACHMENT1]),t.viewport(0,0,this.width,this.height),t.disable(t.BLEND),t.useProgram(n),t.uniform2f(t.getUniformLocation(n,`size`),this.width,this.height),t.bindVertexArray(this.emptyArray),t.drawArrays(t.TRIANGLES,0,3),t.deleteFramebuffer(r),t.deleteProgram(n)}beginStroke(e){return this.flush(),this.color=e.color,new s(e,this)}mist(e,t,n,r,i,a,o){this.mistCount===_&&this.flush(),this.mistData.set([e,this.height-t,n,r,i,a,o],this.mistCount++*h)}droplet(e,t,n,r){this.dropletCount===v&&this.flush(),this.dropletData.set([e,this.height-t,n,r],this.dropletCount++*g)}flush(){if(!this.mistCount&&!this.dropletCount)return;let{gl:e}=this;e.bindFramebuffer(e.FRAMEBUFFER,this.target.framebuffer),e.viewport(0,0,this.width,this.height),e.enable(e.BLEND),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),this.mistCount&&(e.useProgram(this.mistProgram),e.uniform2f(this.uniform(this.mistProgram,`size`),this.width,this.height),e.uniform3fv(this.uniform(this.mistProgram,`color`),this.color),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,this.noise),e.uniform1i(this.uniform(this.mistProgram,`noiseMap`),0),e.bindVertexArray(this.mistArray),e.bindBuffer(e.ARRAY_BUFFER,this.mistBuffer),e.bufferData(e.ARRAY_BUFFER,this.mistData.subarray(0,this.mistCount*h),e.STREAM_DRAW),e.drawArraysInstanced(e.TRIANGLE_STRIP,0,4,this.mistCount)),this.dropletCount&&(e.useProgram(this.dropletProgram),e.uniform2f(this.uniform(this.dropletProgram,`size`),this.width,this.height),e.uniform3fv(this.uniform(this.dropletProgram,`color`),this.color),e.bindVertexArray(this.dropletArray),e.bindBuffer(e.ARRAY_BUFFER,this.dropletBuffer),e.bufferData(e.ARRAY_BUFFER,this.dropletData.subarray(0,this.dropletCount*g),e.STREAM_DRAW),e.drawArrays(e.POINTS,0,this.dropletCount)),this.mistCount=this.dropletCount=0}play(e,t){if(this.flush(),this.target=t,e.kind===`clear`)this.wipe(t);else{let t=this.beginStroke(e),n=e.samples;for(let e=0;e<n.length;e+=3)t.add(n[e],n[e+1],n[e+2]);t.end(),this.flush()}this.target=this.paint}wipe(e){let{gl:t}=this;t.bindFramebuffer(t.FRAMEBUFFER,e.framebuffer),t.clearColor(0,0,0,0),t.clear(t.COLOR_BUFFER_BIT)}clear(){this.flush(),this.wipe(this.paint)}bake(e){this.play(e,this.base)}rebuild(e){let{gl:t,width:n,height:r}=this;this.mistCount=this.dropletCount=0,t.bindFramebuffer(t.READ_FRAMEBUFFER,this.base.framebuffer),t.bindFramebuffer(t.DRAW_FRAMEBUFFER,this.paint.framebuffer),t.blitFramebuffer(0,0,n,r,0,0,n,r,t.COLOR_BUFFER_BIT,t.NEAREST);let i=e.findLastIndex(e=>e.kind===`clear`);for(let t of e.slice(Math.max(0,i)))this.play(t,this.paint)}present(){let{gl:e}=this,t=e.canvas,n=this.compositeProgram,r=Math.max(t.width/this.width,t.height/this.height),i=1/(this.width*r),a=1/(this.height*r);e.bindFramebuffer(e.FRAMEBUFFER,null),e.viewport(0,0,t.width,t.height),e.disable(e.BLEND),e.useProgram(n),e.uniform4f(this.uniform(n,`view`),i,a,.5-t.width*i/2,.5-t.height*a/2),[[`wallMap`,this.wall],[`reliefMap`,this.relief],[`paintMap`,this.paint]].forEach(([t,r],i)=>{e.activeTexture(e.TEXTURE0+i),e.bindTexture(e.TEXTURE_2D,r.texture),e.uniform1i(this.uniform(n,t),i)}),e.bindVertexArray(this.emptyArray),e.drawArrays(e.TRIANGLES,0,3)}},b=[.05,.62,.68],x=e=>document.getElementById(e),S=x(`wall`),C=x(`undo`),w=x(`clear`),T=x(`range`),E=x(`stats`);function D(){let e=x(`error`);e.textContent=`Die Wand konnte nicht geladen werden. Schliesse andere Tabs und lade die Seite neu. Es braucht eine aktuelle Version von Safari.`,e.hidden=!1}function O(){let e=Math.max(1,innerWidth),t=Math.max(1,innerHeight),n=2048/Math.max(e,t),r=new y(S,Math.round(e*n),Math.round(t*n)),i=[],a=0,o=null,s=!0,c=!1,l=()=>{let e=Math.min(devicePixelRatio||1,3,2048/Math.max(innerWidth,innerHeight,1));S.width=Math.max(1,Math.round(innerWidth*e)),S.height=Math.max(1,Math.round(innerHeight*e)),s=!0},u=(e,t)=>{let n=S.getBoundingClientRect(),i=Math.max(n.width/r.width,n.height/r.height);return{x:(e-n.left-n.width/2)/i+r.width/2,y:(t-n.top-n.height/2)/i+r.height/2}},d=(e,t,n)=>{if(!o)return;let r=Math.max(o.t+.5,n);o.x=e,o.y=t,o.t=r,o.stroke.samples.push(Math.round(e*10)/10,Math.round(t*10)/10,Math.round(r*10)/10);let i=o.stroke.samples;c||o.emitter.add(i.at(-3),i.at(-2),i.at(-1)),s=!0},f=()=>{C.disabled=i.length<=a,w.disabled=i.length===0||i.at(-1).kind===`clear`},p=e=>{i.push(e),i.length-a>20&&!c&&r.bake(i[a++]),f()},m=e=>{let t=e.slice(1).map((t,n)=>t-e[n]).sort((e,t)=>e-t);if(t.length<20)return;let n=t.reduce((e,t)=>e+t,0)/t.length,r=t[Math.floor(t.length*.98)];E.textContent=`${Math.round(1e3/n)} Bilder/s, längste Pause ${Math.round(r)} ms`,E.hidden=!1};(function(e,t){let n=null,r=0,i=e=>Array.from(e).find(e=>e.identifier===n),a=e=>{n!==null&&(n=null,t.end(e))};e.addEventListener(`touchstart`,e=>{if(e.preventDefault(),n!==null&&!i(e.touches)&&a(!1),e.touches.length>1){a(e.timeStamp-r<160);return}let o=e.changedTouches[0];n=o.identifier,r=e.timeStamp,t.start(o.clientX,o.clientY,e.timeStamp)},{passive:!1}),e.addEventListener(`touchmove`,e=>{e.preventDefault();let n=i(e.changedTouches);n&&t.move(n.clientX,n.clientY,e.timeStamp)},{passive:!1});for(let t of[`touchend`,`touchcancel`])e.addEventListener(t,e=>{e.cancelable&&e.preventDefault(),i(e.touches)||a(!1)},{passive:!1});e.addEventListener(`pointerdown`,r=>{r.pointerType!==`touch`&&r.button===0&&(e.setPointerCapture(r.pointerId),n=-1,t.start(r.clientX,r.clientY,r.timeStamp))}),e.addEventListener(`pointermove`,e=>{e.pointerType!==`touch`&&n===-1&&t.move(e.clientX,e.clientY,e.timeStamp)});for(let t of[`pointerup`,`pointercancel`])e.addEventListener(t,e=>{e.pointerType!==`touch`&&a(!1)});document.addEventListener(`visibilitychange`,()=>{document.hidden&&a(!1)});for(let e of[`gesturestart`,`gesturechange`,`contextmenu`,`selectstart`,`dblclick`])document.addEventListener(e,e=>e.preventDefault(),{passive:!1})})(S,{start(e,t,n){if(c)return;let{x:i,y:a}=u(e,t),s={kind:`stroke`,seed:Math.floor(Math.random()*2**32),color:b,distance:Number(T.value)/100,samples:[]};o={stroke:s,emitter:r.beginStroke(s),x:i,y:a,t:n-1,frames:[]},d(i,a,n),document.body.classList.add(`spraying`,`started`)},move(e,t,n){let{x:r,y:i}=u(e,t);d(r,i,n)},end(e){if(document.body.classList.remove(`spraying`),!o)return;let{stroke:t,emitter:n,frames:l}=o;o=null,s=!0,e?c||r.rebuild(i.slice(a)):(c||(n.end(),r.flush()),p(t),m(l))}}),C.addEventListener(`click`,()=>{i.length<=a||c||(i.pop(),r.rebuild(i.slice(a)),f(),s=!0)}),w.addEventListener(`click`,()=>{c||(r.clear(),p({kind:`clear`}),s=!0)}),S.addEventListener(`webglcontextlost`,e=>{e.preventDefault(),c=!0}),S.addEventListener(`webglcontextrestored`,()=>{try{r.setup(),c=!1;for(let e of i.slice(0,a))r.bake(e);r.rebuild(i.slice(a)),s=!0}catch{D()}});let h=e=>{if(requestAnimationFrame(h),o){o.frames.push(e);let t=performance.now();t-o.t>24&&d(o.x,o.y,t)}s&&!c&&(s=!1,r.flush(),r.present())};addEventListener(`resize`,l),l(),requestAnimationFrame(h)}try{O()}catch(e){console.error(e),D()}</script>
+  // Struktur und Schatten der Wand bleiben auf der Farbe sichtbar, auch auf Schwarz.
+  float shade = relief.r * 2.0;
+  vec3 lit = color * shade + (shade - 1.0) * 0.07;
+  outColor = vec4(clamp(mix(wall, lit, cover * 0.97), 0.0, 1.0), 1);
+}`,O=`
+uniform sampler2D source;
+out vec4 outColor;
+void main() { outColor = texelFetch(source, ivec2(gl_FragCoord.xy), 0); }`,k=11,A=7,j=512,M=4096,N=.8,re=.9,ie=class{width=0;height=0;gl;format;mistProgram;dropletProgram;compositeProgram;copyProgram;emptyArray;mistArray;dropletArray;mistBuffer;dropletBuffer;noise;wall=null;relief=null;paint=null;base=null;target=null;mistData=new Float32Array(j*k);dropletData=new Float32Array(M*A);mistCount=0;dropletCount=0;replaying=!1;running=[];uniforms=new Map;constructor(e){let t=e.getContext(`webgl2`,{alpha:!1,antialias:!1,depth:!1,stencil:!1,powerPreference:`high-performance`});if(!t)throw Error(`WebGL2 fehlt`);this.gl=t,this.setup()}setup(){let{gl:e}=this;this.uniforms.clear(),this.mistCount=this.dropletCount=0,this.running=[],this.wall=this.relief=this.paint=this.base=this.target=null,this.format=function(e){if(!e.getExtension(`EXT_color_buffer_half_float`)&&!e.getExtension(`EXT_color_buffer_float`))return!1;let t=m(e,4,4,e.RGBA16F),n=e.checkFramebufferStatus(e.FRAMEBUFFER)===e.FRAMEBUFFER_COMPLETE&&e.getError()===e.NO_ERROR;return h(e,t),n}(e)?e.RGBA16F:e.RGBA8,this.mistProgram=p(e,E,D),this.dropletProgram=p(e,ee,te),this.compositeProgram=p(e,T,ne),this.copyProgram=p(e,T,O),this.emptyArray=e.createVertexArray();let t=(t,n,r)=>{let i=e.createVertexArray(),a=e.createBuffer();e.bindVertexArray(i),e.bindBuffer(e.ARRAY_BUFFER,a),e.bufferData(e.ARRAY_BUFFER,t.byteLength,e.STREAM_DRAW);let o=n.reduce((e,t)=>e+t,0)*4,s=0;return n.forEach((t,n)=>{e.enableVertexAttribArray(n),e.vertexAttribPointer(n,t,e.FLOAT,!1,o,s),r&&e.vertexAttribDivisor(n,1),s+=t*4}),[i,a]};[this.mistArray,this.mistBuffer]=t(this.mistData,[4,4,3],!0),[this.dropletArray,this.dropletBuffer]=t(this.dropletData,[4,3],!1);let n=g(1),r=new Uint8Array(65536).map(()=>n()*256);this.noise=e.createTexture(),e.bindTexture(e.TEXTURE_2D,this.noise),e.texImage2D(e.TEXTURE_2D,0,e.R8,256,256,0,e.RED,e.UNSIGNED_BYTE,r),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.NEAREST),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.NEAREST)}loadWall(e,t,n){let{gl:r}=this;for(let e of[this.wall,this.relief,this.paint,this.base])e&&h(r,e);this.mistCount=this.dropletCount=0,this.running=[],this.width=t,this.height=n,this.wall=m(r,t,n,r.RGBA8),this.relief=m(r,t,n,r.RG8),this.paint=m(r,t,n,this.format),this.base=m(r,t,n,this.format),this.target=this.paint,typeof e==`string`?this.drawWall(e,this.wall,this.relief,1):this.drawPhoto(e,this.wall,this.relief)}uniform(e,t){let n=this.uniforms.get(e);return n||this.uniforms.set(e,n=new Map),n.has(t)||n.set(t,this.gl.getUniformLocation(e,t)),n.get(t)}fill(e){let{gl:t}=this;t.bindFramebuffer(t.FRAMEBUFFER,e?.framebuffer??null),t.viewport(0,0,e?.width??t.canvas.width,e?.height??t.canvas.height),t.disable(t.BLEND),t.bindVertexArray(this.emptyArray),t.drawArrays(t.TRIANGLES,0,3)}bind(e,t,n,r){let{gl:i}=this;i.activeTexture(i.TEXTURE0+n),i.bindTexture(i.TEXTURE_2D,r),i.uniform1i(this.uniform(e,t),n)}drawSurface(e,t,n){let{gl:r}=this,i=r.createFramebuffer();r.bindFramebuffer(r.FRAMEBUFFER,i),r.framebufferTexture2D(r.FRAMEBUFFER,r.COLOR_ATTACHMENT0,r.TEXTURE_2D,t.texture,0),r.framebufferTexture2D(r.FRAMEBUFFER,r.COLOR_ATTACHMENT1,r.TEXTURE_2D,n.texture,0),r.drawBuffers([r.COLOR_ATTACHMENT0,r.COLOR_ATTACHMENT1]),this.fill({...t,framebuffer:i}),r.deleteFramebuffer(i),this.uniforms.delete(e),r.deleteProgram(e)}drawWall(e,t,n,r){let{gl:i}=this,o=p(i,T,a[e].fragment);i.useProgram(o),i.uniform2f(this.uniform(o,`size`),t.width,t.height),i.uniform1f(this.uniform(o,`zoom`),r),this.drawSurface(o,t,n)}drawPhoto(e,t,n){let{gl:r}=this,i=r.createTexture();r.activeTexture(r.TEXTURE0),r.bindTexture(r.TEXTURE_2D,i),r.pixelStorei(r.UNPACK_FLIP_Y_WEBGL,!0),r.texImage2D(r.TEXTURE_2D,0,r.RGBA8,r.RGBA,r.UNSIGNED_BYTE,e),r.pixelStorei(r.UNPACK_FLIP_Y_WEBGL,!1),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.LINEAR_MIPMAP_LINEAR),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_S,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_T,r.CLAMP_TO_EDGE),r.generateMipmap(r.TEXTURE_2D);let a=p(r,T,s);r.useProgram(a),r.uniform2f(this.uniform(a,`size`),t.width,t.height),this.bind(a,`photo`,0,i),this.drawSurface(a,t,n),r.deleteTexture(i)}beginStroke(e){return new w(e,this)}mist(e){this.mistCount===j&&this.flush();let{mistData:t,target:n}=this,r=this.mistCount++*k;t[r++]=e.x,t[r++]=n.height-e.y,t[r++]=e.radius,t[r++]=e.density,t[r++]=e.falloff,t[r++]=e.aspect,t[r++]=e.noiseX,t[r++]=e.noiseY,t[r++]=e.color[0],t[r++]=e.color[1],t[r]=e.color[2]}droplet(e,t,n,r,i){this.dropletCount===M&&this.flush();let{dropletData:a,target:o}=this,s=this.dropletCount++*A;a[s++]=e,a[s++]=o.height-t,a[s++]=n,a[s++]=r,a[s++]=i[0],a[s++]=i[1],a[s]=i[2]}drip(e){this.replaying?this.drawDrip(e,0,Math.ceil(e.length/N)):this.running.push({drip:e,startedAt:performance.now(),step:0})}drawDrip(e,t,n){for(let r=t;r<n;r++){let t=r*N,n=Math.min(1,t/e.length),i=Math.max(0,1-(e.length-t)/(e.width*3)),a=Math.sin(t*.035+e.phase)*Math.min(1,t/50)*.9;this.droplet(e.x+a,e.y+t,e.width*(1-.4*n+.55*i),.9,e.color)}}advanceDrips(e){return this.running.length?(this.running=this.running.filter(t=>{let n=1-Math.exp(-Math.max(0,e-t.startedAt)/1e3/re),r=Math.ceil(t.drip.length/N),i=n>.97?r:Math.floor(r*n);return this.drawDrip(t.drip,t.step,i),t.step=Math.max(t.step,i),t.step<r}),!0):!1}flush(){let{gl:e,target:t}=this;t&&(this.mistCount||this.dropletCount)&&(e.bindFramebuffer(e.FRAMEBUFFER,t.framebuffer),e.viewport(0,0,t.width,t.height),e.enable(e.BLEND),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),this.mistCount&&(e.useProgram(this.mistProgram),e.uniform2f(this.uniform(this.mistProgram,`size`),t.width,t.height),this.bind(this.mistProgram,`noiseMap`,0,this.noise),e.bindVertexArray(this.mistArray),e.bindBuffer(e.ARRAY_BUFFER,this.mistBuffer),e.bufferData(e.ARRAY_BUFFER,this.mistData.subarray(0,this.mistCount*k),e.STREAM_DRAW),e.drawArraysInstanced(e.TRIANGLE_STRIP,0,4,this.mistCount)),this.dropletCount&&(e.useProgram(this.dropletProgram),e.uniform2f(this.uniform(this.dropletProgram,`size`),t.width,t.height),e.bindVertexArray(this.dropletArray),e.bindBuffer(e.ARRAY_BUFFER,this.dropletBuffer),e.bufferData(e.ARRAY_BUFFER,this.dropletData.subarray(0,this.dropletCount*A),e.STREAM_DRAW),e.drawArrays(e.POINTS,0,this.dropletCount)),this.mistCount=this.dropletCount=0)}play(e,t){if(this.flush(),e.kind===`clear`){this.wipe(t);return}let n=this.target;this.target=t,this.replaying=!0;let r=this.beginStroke(e),i=e.samples;for(let e=0;e<i.length;e+=3)r.add(i[e],i[e+1],i[e+2]);r.end(),this.flush(),this.replaying=!1,this.target=n}wipe(e){let{gl:t}=this;t.bindFramebuffer(t.FRAMEBUFFER,e.framebuffer),t.clearColor(0,0,0,0),t.clear(t.COLOR_BUFFER_BIT)}apply(e){e.kind===`clear`&&(this.running=[]),this.play(e,this.paint)}bake(e){this.play(e,this.base)}rebuild(e){this.mistCount=this.dropletCount=0,this.running=[],this.copy(this.base,this.paint);let t=e.findLastIndex(e=>e.kind===`clear`);for(let n of e.slice(Math.max(0,t)))this.play(n,this.paint)}copy(e,t){this.gl.useProgram(this.copyProgram),this.bind(this.copyProgram,`source`,0,e.texture),this.fill(t)}readBase(){let{gl:e,width:t,height:n}=this,r=m(e,t,n,e.RGBA8);this.copy(this.base,r);let i=new Uint8Array(t*n*4);return e.readPixels(0,0,t,n,e.RGBA,e.UNSIGNED_BYTE,i),h(e,r),i}writeBase(e){let{gl:t,width:n,height:r}=this,i=m(t,n,r,t.RGBA8);t.activeTexture(t.TEXTURE0),t.bindTexture(t.TEXTURE_2D,i.texture),t.texSubImage2D(t.TEXTURE_2D,0,0,0,n,r,t.RGBA,t.UNSIGNED_BYTE,e),this.copy(i,this.base),h(t,i)}composite(e,t,n=this.wall,r=this.relief,i=this.paint){let{gl:a}=this,o=this.compositeProgram;a.useProgram(o),a.uniform4f(this.uniform(o,`view`),t.x,t.y,t.scale,e?0:a.canvas.height),a.uniform2f(this.uniform(o,`size`),n.width,n.height),this.bind(o,`wallMap`,0,n.texture),this.bind(o,`reliefMap`,1,r.texture),this.bind(o,`paintMap`,2,i.texture),this.fill(e)}present(e){this.wall&&this.composite(null,e)}toCanvas(e){let{gl:t}=this,{width:n,height:r}=e,i=new ImageData(n,r);t.bindFramebuffer(t.FRAMEBUFFER,e.framebuffer),t.readPixels(0,0,n,r,t.RGBA,t.UNSIGNED_BYTE,new Uint8Array(i.data.buffer));let a=document.createElement(`canvas`);return a.width=n,a.height=r,a.getContext(`2d`).putImageData(i,0,0),a}picture(e){let{gl:t,width:n,height:r}=this,i=Math.min(1,e/Math.max(n,r)),a=m(t,Math.round(n*i),Math.round(r*i),t.RGBA8);this.composite(a,{scale:i,x:0,y:0});let o=this.toCanvas(a);return h(t,a),o}wallPreview(e,t,n){let{gl:r}=this,i=m(r,t,n,r.RGBA8),a=m(r,t,n,r.RG8),o=m(r,t,n,r.RGBA8),s=m(r,t,n,r.RGBA8);this.drawWall(e,i,a,2.6),this.composite(s,{scale:1,x:0,y:0},i,a,o);let c=this.toCanvas(s);for(let e of[i,a,o,s])h(r,e);return c}capPreviews(e,n){let{gl:r}=this,i={};for(let a of t){let t=m(r,e,n,r.RGBA8),o=[];for(let t=0;t<=40;t++){let r=t/40;o.push(e*(.17+.66*r),n*(.5-.2*Math.sin(r*6.28)),t*9)}this.play({kind:`stroke`,seed:5,cap:a,mode:`easy`,color:[1,1,1],distance:.3,samples:o},t),i[a]=this.toCanvas(t),h(r,t)}return i}},P=[`pieces`,`operations`,`snapshots`,`photos`],F=e=>new Promise((t,n)=>{e.onsuccess=()=>t(e.result),e.onerror=()=>n(e.error)}),I=e=>IDBKeyRange.bound([e,0],[e,1/0]),L=class{database=null;open(){return this.database??=new Promise((e,t)=>{let n=indexedDB.open(`sprayer`,1);n.onupgradeneeded=()=>{n.result.createObjectStore(`pieces`,{keyPath:`id`}),n.result.createObjectStore(`operations`),n.result.createObjectStore(`snapshots`,{keyPath:`id`}),n.result.createObjectStore(`photos`)},n.onsuccess=()=>{n.result.onclose=()=>{this.database=null},n.result.onversionchange=()=>{n.result.close(),this.database=null},e(n.result)},n.onerror=()=>t(n.error)}).catch(e=>{throw this.database=null,e}),this.database}async run(e,t){let n=async()=>{let n=(await this.open()).transaction([...P],e),r=new Promise((e,t)=>{n.oncomplete=()=>e(),n.onabort=n.onerror=()=>t(n.error)}),i=Object.fromEntries(P.map(e=>[e,n.objectStore(e)])),[a]=await Promise.all([t(i),r]);return a};try{return await n()}catch(e){if(e?.name!==`InvalidStateError`)throw e;return this.database=null,n()}}async list(){return(await this.run(`readonly`,e=>F(e.pieces.getAll()))).sort((e,t)=>t.updated-e.updated)}create(e,t){return this.run(`readwrite`,async n=>{n.pieces.put(e),t&&n.photos.put(t,e.id)})}putPiece(e){return this.run(`readwrite`,async t=>{t.pieces.put(e)})}addOperation(e,t){return this.run(`readwrite`,async n=>{n.operations.put(t,[e.id,e.count-1]),n.pieces.put(e)})}removeOperation(e){return this.run(`readwrite`,async t=>{t.operations.delete([e.id,e.count]),t.pieces.put(e)})}putSnapshot(e){return this.run(`readwrite`,async t=>{t.snapshots.put(e)})}load(e){return this.run(`readonly`,async t=>{let[n,r,i]=await Promise.all([F(t.operations.getAll(I(e))),F(t.snapshots.get(e)),F(t.photos.get(e))]);return{operations:n,snapshot:r,photo:i}})}async duplicate(e){let t={...e,id:crypto.randomUUID(),created:Date.now(),updated:Date.now()},{operations:n,snapshot:r,photo:i}=await this.load(e.id);t.count=n.length,await this.run(`readwrite`,async e=>{e.pieces.put(t),n.forEach((n,r)=>e.operations.put(n,[t.id,r])),r&&e.snapshots.put({...r,id:t.id}),i&&e.photos.put(i,t.id)})}remove(e){return this.run(`readwrite`,async t=>{t.pieces.delete(e),t.operations.delete(I(e)),t.snapshots.delete(e),t.photos.delete(e)})}},R=async(e,t)=>new Response(new Blob([e]).stream().pipeThrough(t)).arrayBuffer();async function z(e){return typeof CompressionStream>`u`?{compressed:!1,data:e.buffer}:{compressed:!0,data:await R(e,new CompressionStream(`gzip`))}}async function B(e){return new Uint8Array(e.compressed?await R(e.data,new DecompressionStream(`gzip`)):e.data)}var V=class{scale=1;x=0;y=0;min=1;home=1;width=1;height=1;viewWidth=1;viewHeight=1;fit(e,t,n,r){Object.assign(this,{width:e,height:t,viewWidth:n,viewHeight:r});let i=Math.min(n/e,r/t),a=Math.max(n/e,r/t);this.home=a/i<1.25?a:i,this.min=this.home,this.scale=this.home,this.x=(n-e*this.scale)/2,this.y=(r-t*this.scale)/2}get zoomed(){return this.scale>this.home*1.01}pinch(e,t,n,r,i){let a=Math.min(this.home*6,Math.max(this.min,this.scale*n)),o=a/this.scale;this.x=e-(e-this.x)*o+r,this.y=t-(t-this.y)*o+i,this.scale=a;let s=this.zoomed?110:0;this.x=H(this.x,this.width*a,this.viewWidth,0),this.y=H(this.y,this.height*a,this.viewHeight,s)}toWall(e,t){return{x:(e-this.x)/this.scale,y:(t-this.y)/this.scale}}};function H(e,t,n,r){return t+r<=n?(n-t)/2:Math.max(n-t-r,Math.min(0,e))}var U=2048,W=20,ae=10,oe=460,G=async(e,t)=>{let n=await new Promise(n=>e.toBlob(n,`image/jpeg`,t));if(e.width=e.height=0,!n)throw Error(`Bild konnte nicht erstellt werden`);return n},se=class{canvas;events;renderer;view=new V;store=new L;piece=null;lastFrameRate=``;history=[];undone=[];baked=0;snapshotAt=0;photo=null;live=null;dirty=!0;lost=!1;busy=!1;thumbStale=!1;idleTimer=0;queue=Promise.resolve();constructor(e,t){this.canvas=e,this.events=t,this.renderer=new ie(e),e.addEventListener(`webglcontextlost`,e=>{e.preventDefault(),this.lost=!0,this.end(!1)}),e.addEventListener(`webglcontextrestored`,()=>{try{this.renderer.setup(),this.lost=!1,this.paintAll(null)}catch{this.events.problem(`Die Wand konnte nicht wiederhergestellt werden. Bitte lade die App neu.`)}}),document.addEventListener(`visibilitychange`,()=>{document.hidden&&(this.end(!1),this.settle())}),addEventListener(`resize`,()=>this.resize()),this.resize(),requestAnimationFrame(this.frame)}get canUndo(){return this.history.length>this.baked}get canRedo(){return this.undone.length>0}get isEmpty(){return this.history.length===0||this.history.at(-1).kind===`clear`}get density(){return this.canvas.width/Math.max(1,innerWidth)}resize(){let e=Math.min(devicePixelRatio||1,3,U/Math.max(innerWidth,innerHeight,1));this.canvas.width=Math.max(1,Math.round(innerWidth*e)),this.canvas.height=Math.max(1,Math.round(innerHeight*e)),this.resetView()}resetView(){this.piece&&this.view.fit(this.piece.width,this.piece.height,innerWidth,innerHeight),this.dirty=!0}pinch(e,t,n,r,i){this.view.pinch(e,t,n,r,i),this.dirty=!0}frame=e=>{requestAnimationFrame(this.frame);let{live:t}=this;if(t){t.frames.push(e);let n=performance.now();n-t.origin-t.t>24&&this.sample(t.x,t.y,n)}if(this.lost||!this.piece||(this.renderer.advanceDrips(performance.now())&&(this.dirty=!0),!this.dirty))return;this.dirty=!1,this.renderer.flush();let n=this.density;this.renderer.present({scale:this.view.scale*n,x:this.view.x*n,y:this.view.y*n})};start(e,t,n,r){if(this.lost||this.busy||!this.piece||this.live)return;clearTimeout(this.idleTimer);let{x:i,y:a}=this.view.toWall(e,t),o=Math.floor(Math.random()*2**32),s=this.renderer.beginStroke({kind:`stroke`,seed:o,...r,samples:[]});this.live={tool:r,seed:o,samples:[],emitter:s,origin:n,x:i,y:a,t:-1,frames:[]},this.sample(i,a,n),this.events.spraying(!0)}move(e,t,n){let{x:r,y:i}=this.view.toWall(e,t);this.sample(r,i,n)}sample(e,t,n){let{live:r}=this;r&&(r.x=Math.fround(e),r.y=Math.fround(t),r.t=Math.fround(r.t<0?0:Math.max(r.t+.5,n-r.origin)),r.samples.push(r.x,r.y,r.t),this.lost||r.emitter.add(r.x,r.y,r.t),this.dirty=!0)}end(e){let{live:t}=this;if(!t)return;if(this.live=null,this.dirty=!0,this.events.spraying(!1),e){this.lost||this.renderer.rebuild(this.history.slice(this.baked));return}this.lost||(t.emitter.end(),this.renderer.flush()),this.measure(t.frames);let n={kind:`stroke`,seed:t.seed,...t.tool,samples:new Float32Array(t.samples)};this.commit(n)}measure(e){let t=e.slice(1).map((t,n)=>t-e[n]).sort((e,t)=>e-t);if(t.length<20)return;let n=t.reduce((e,t)=>e+t,0)/t.length;this.lastFrameRate=`${Math.round(1e3/n)} Bilder/s, längste Pause ${Math.round(t[Math.floor(t.length*.98)])} ms`}commit(e,t=!1){let n=this.piece;this.history.push(e),t||(this.undone=[]),this.history.length-this.baked>W&&!this.lost&&this.renderer.bake(this.history[this.baked++]),this.touch(n);let r={...n};this.save(()=>this.store.addOperation(r,e)),this.events.changed()}clear(){if(this.lost||this.busy||this.isEmpty)return;let e={kind:`clear`};this.renderer.apply(e),this.commit(e),this.dirty=!0}undo(){if(!this.canUndo||this.lost||this.busy||this.live)return;this.undone.push(this.history.pop()),this.renderer.rebuild(this.history.slice(this.baked)),this.touch(this.piece);let e={...this.piece};this.save(()=>this.store.removeOperation(e)),this.dirty=!0,this.events.changed()}redo(){if(!this.canRedo||this.lost||this.busy||this.live)return;let e=this.undone.pop();this.renderer.apply(e),this.commit(e,!0),this.dirty=!0}touch(e){e.count=this.history.length,e.updated=Date.now(),this.thumbStale=!0,clearTimeout(this.idleTimer),this.idleTimer=window.setTimeout(()=>void this.settle(),2500)}save(e){this.queue=this.queue.then(e).catch(e=>{console.error(e);let t=e?.name===`QuotaExceededError`;this.events.problem(t?`Der Speicher ist voll. Lösche alte Pieces, damit weitere Striche gesichert werden.`:`Das Speichern hat nicht geklappt. Teile dein Bild, damit es nicht verloren geht.`)})}async settle(){clearTimeout(this.idleTimer);let{piece:e}=this;if(e&&!this.live&&!this.lost&&!this.busy&&this.thumbStale){this.thumbStale=!1,this.renderer.flush();let t=this.renderer.picture(oe*2),n=document.createElement(`canvas`);n.width=Math.round(t.width/2),n.height=Math.round(t.height/2),n.getContext(`2d`).drawImage(t,0,0,n.width,n.height),t.width=t.height=0;let r=this.baked-this.snapshotAt>=ae?this.renderer.readBase():null,i=this.baked;r&&(this.snapshotAt=i),this.save(async()=>{e.thumb=await(await G(n,.8)).arrayBuffer(),await this.store.putPiece({...e}),r&&await this.store.putSnapshot({id:e.id,index:i,...await z(r)})})}await this.queue}async leave(){this.end(!1),await this.settle();let{piece:e}=this;e&&e.count===0&&await this.store.remove(e.id).catch(()=>void 0)}async create(e,t){await this.leave();let n=U/Math.max(innerWidth,innerHeight,1),r={id:crypto.randomUUID(),created:Date.now(),updated:Date.now(),wall:e,count:0,thumb:null,width:t?.width??Math.round(innerWidth*n),height:t?.height??Math.round(innerHeight*n)};this.save(()=>this.store.create({...r},t?.data??null)),await this.show(r,[],t?.data??null,null)}async remove(e){let t=this.piece?.id===e;return t&&(this.end(!1),clearTimeout(this.idleTimer),this.thumbStale=!1),await this.queue,await this.store.remove(e),t&&(this.piece=null),t}async open(e){if(e.id===this.piece?.id)return;let t=await this.store.load(e.id);await this.leave();let n=t.snapshot&&t.snapshot.index<=t.operations.length?t.snapshot:null,r=n?await B(n):null;await this.show(e,t.operations,t.photo??null,n&&r?{index:n.index,pixels:r}:null)}async show(e,t,n,r){this.piece=e,this.history=t,this.undone=[],this.photo=n,e.count=t.length,this.thumbStale=t.length>0&&!e.thumb,await this.paintAll(r),this.resetView(),this.events.changed()}async paintAll(e){let t=this.piece;this.busy=!0;try{let n;n=t.wall===`photo`?await K(new Blob([this.photo],{type:`image/jpeg`}),U):t.wall,this.renderer.loadWall(n,t.width,t.height),typeof n!=`string`&&(n.width=n.height=0),e&&this.renderer.writeBase(e.pixels),this.snapshotAt=e?.index??0,this.baked=Math.max(this.snapshotAt,this.history.length-W,0);for(let e of this.history.slice(this.snapshotAt,this.baked))this.renderer.bake(e);this.renderer.rebuild(this.history.slice(this.baked)),this.dirty=!0}finally{this.busy=!1}}async exportJpeg(){return this.renderer.flush(),G(this.renderer.picture(U),.92)}};async function K(e,t){let n=URL.createObjectURL(e);try{let e=new Image;e.src=n,await e.decode();let r=Math.min(1,t/Math.max(e.naturalWidth,e.naturalHeight)),i=document.createElement(`canvas`);i.width=Math.max(1,Math.round(e.naturalWidth*r)),i.height=Math.max(1,Math.round(e.naturalHeight*r));let a=i.getContext(`2d`);return a.imageSmoothingQuality=`high`,a.drawImage(e,0,0,i.width,i.height),i}finally{URL.revokeObjectURL(n)}}var q=e=>document.getElementById(e);function J(e,t={},...n){let r=Object.assign(document.createElement(e),t);return r.append(...n),r}var Y=0;function X(e){let t=q(`toast`);t.textContent=e,t.hidden=!1,clearTimeout(Y),Y=window.setTimeout(()=>{t.hidden=!0},4500)}function Z(e){console.error(e);let t=q(`error`);t.textContent=`Die Wand konnte nicht geladen werden. Schliesse andere Tabs und lade die Seite neu. Es braucht eine aktuelle Version des Browsers.`,t.hidden=!1}var Q=null;function $(e){Q&&(Q.hidden=!0),(Q=e&&Q?.id!==e?q(e):null)&&(Q.hidden=!1),q(`shade`).hidden=!Q}(async function(){let e=function(){try{let e=JSON.parse(localStorage.getItem(l)??`{}`);return{color:d(e.color)?e.color:u.color,recent:Array.isArray(e.recent)?e.recent.filter(d).slice(0,8):[],cap:e.cap&&e.cap in i?e.cap:u.cap,mode:e.mode===`pro`?`pro`:`easy`,distance:typeof e.distance==`number`?Math.min(1,Math.max(0,e.distance)):u.distance}}catch{return{...u}}}(),n=q(`wall`),r=()=>{q(`undo`).disabled=!s.canUndo,q(`redo`).disabled=!s.canRedo,q(`clear`).disabled=s.isEmpty},s=new se(n,{changed:r,spraying:e=>document.body.classList.toggle(`spraying`,e),problem:X});(function(e,t){let n=null,r=0,i=null,a=0,o=null,s=e=>Array.from(e).find(e=>e.identifier===n),c=()=>{if(clearTimeout(a),!i)return;let e=i;i=null,e.forEach((e,n)=>n?t.move(e.x,e.y,e.t):t.start(e.x,e.y,e.t))},l=e=>{n!==null&&(n=null,i&&e?(clearTimeout(a),i=null):(c(),t.end(e)))},u=e=>{let[t,n]=[e[0],e[1]];return{x:(t.clientX+n.clientX)/2,y:(t.clientY+n.clientY)/2,distance:Math.max(20,Math.hypot(t.clientX-n.clientX,t.clientY-n.clientY))}};e.addEventListener(`touchstart`,e=>{if(e.preventDefault(),n!==null&&!s(e.touches)&&l(!1),e.touches.length>1){l(e.timeStamp-r<160),o=u(e.touches);return}o=null;let t=e.changedTouches[0];n=t.identifier,r=e.timeStamp,i=[{x:t.clientX,y:t.clientY,t:e.timeStamp}],a=window.setTimeout(c,45)},{passive:!1}),e.addEventListener(`touchmove`,e=>{if(e.preventDefault(),o){if(e.touches.length<2)return;let n=u(e.touches);t.pinch(n.x,n.y,n.distance/o.distance,n.x-o.x,n.y-o.y),o=n;return}let n=s(e.changedTouches);if(n){if(i){i.push({x:n.clientX,y:n.clientY,t:e.timeStamp});let t=i[0];Math.hypot(n.clientX-t.x,n.clientY-t.y)>7&&c()}else t.move(n.clientX,n.clientY,e.timeStamp)}},{passive:!1});for(let t of[`touchend`,`touchcancel`])e.addEventListener(t,e=>{e.cancelable&&e.preventDefault(),s(e.touches)||l(!1),e.touches.length===0?o=null:o&&e.touches.length>1&&(o=u(e.touches))},{passive:!1});e.addEventListener(`pointerdown`,r=>{r.pointerType!==`touch`&&r.button===0&&(e.setPointerCapture(r.pointerId),n=-1,t.start(r.clientX,r.clientY,r.timeStamp))}),e.addEventListener(`pointermove`,e=>{e.pointerType!==`touch`&&n===-1&&t.move(e.clientX,e.clientY,e.timeStamp)});for(let t of[`pointerup`,`pointercancel`])e.addEventListener(t,e=>{e.pointerType!==`touch`&&l(!1)});e.addEventListener(`wheel`,e=>{e.preventDefault(),t.pinch(e.clientX,e.clientY,Math.exp(-e.deltaY*.002),0,0)},{passive:!1}),document.addEventListener(`visibilitychange`,()=>{document.hidden&&l(!1)},{capture:!0});for(let e of[`gesturestart`,`gesturechange`,`contextmenu`,`selectstart`,`dblclick`])document.addEventListener(e,e=>{e.target instanceof HTMLImageElement||e.preventDefault()},{passive:!1})})(n,{start(t,n,r){s.start(t,n,r,{cap:e.cap,mode:e.mode,color:(e=>[1,3,5].map(t=>parseInt(e.slice(t,t+2),16)/255))(e.color),distance:e.distance}),e.recent[0]!==e.color&&(e.recent=[e.color,...e.recent.filter(t=>t!==e.color)].slice(0,8),f(e))},move:(e,t,n)=>s.move(e,t,n),end:e=>s.end(e),pinch:(e,t,n,r,i)=>s.pinch(e,t,n,r,i)}),q(`shade`).addEventListener(`pointerdown`,e=>{e.preventDefault(),$(null)}),q(`shade`).addEventListener(`touchstart`,e=>e.preventDefault(),{passive:!1});let p=t=>{e.color=t,f(e),q(`color-button`).querySelector(`i`).style.background=t,q(`custom-color`).value=t},m=t=>{let n=J(`button`,{type:`button`,className:`swatch`,ariaLabel:`Farbe ${t}`,ariaPressed:String(t===e.color)},J(`i`));return n.style.setProperty(`--c`,t),n.addEventListener(`click`,()=>{p(t),$(null)}),n},h=()=>{q(`palette`).replaceChildren(...c.map(m)),q(`recent`).replaceChildren(...e.recent.slice(0,5).map(m))};q(`color-button`).addEventListener(`click`,()=>{h(),$(`color-sheet`)}),q(`custom-color`).addEventListener(`input`,e=>p(e.target.value)),q(`custom-color`).addEventListener(`change`,h),p(e.color),q(`cap-button`).addEventListener(`click`,()=>{let n=q(`caps`);if(!n.childElementCount){let r=s.renderer.capPreviews(290,135);n.append(...t.map(t=>{let n=J(`button`,{type:`button`,className:`cap`},J(`img`,{src:r[t].toDataURL(),alt:``}),J(`span`,{},i[t].name,J(`small`,{},i[t].hint)));return n.dataset.cap=t,n.addEventListener(`click`,()=>{e.cap=t,f(e),$(null)}),n}))}for(let t of n.children)t.ariaPressed=String(t.dataset.cap===e.cap);$(`cap-sheet`)});let g=q(`range`);g.value=String(Math.round(e.distance*100)),g.addEventListener(`input`,()=>{e.distance=Number(g.value)/100,f(e)}),q(`undo`).addEventListener(`click`,()=>s.undo()),q(`redo`).addEventListener(`click`,()=>s.redo());let _=()=>{for(let t of document.querySelectorAll(`[data-mode]`))t.ariaChecked=String(t.dataset.mode===e.mode);q(`mode-hint`).textContent=e.mode===`easy`?`Striche werden geglättet und decken gleichmässig.`:`Keine Glättung. Tempo und Abstand bestimmen Deckkraft und Breite, langsames Sprayen tropft.`};for(let t of document.querySelectorAll(`[data-mode]`))t.addEventListener(`click`,()=>{e.mode=t.dataset.mode,f(e),_()});_(),q(`menu-button`).addEventListener(`click`,()=>{let e=matchMedia(`(display-mode: standalone)`).matches,t=[s.lastFrameRate&&`Letzter Strich: ${s.lastFrameRate}`,!e&&`Installieren: im Browser auf Teilen oder Menü tippen, dann «Zum Home-Bildschirm».`].filter(Boolean);q(`info`).hidden=!t.length,q(`info`).replaceChildren(...t.flatMap((e,t)=>t?[J(`br`),e]:[e])),$(`menu-sheet`)}),q(`reset-view`).addEventListener(`click`,()=>{s.resetView(),$(null)}),q(`clear`).addEventListener(`click`,()=>{s.clear(),$(null)}),q(`wall-button`).addEventListener(`click`,()=>{let e=q(`walls`);e.childElementCount||e.append(...o.map(e=>{let t=J(`button`,{type:`button`},J(`img`,{src:s.renderer.wallPreview(e,200,240).toDataURL(`image/jpeg`,.85),alt:``}),a[e].name);return t.addEventListener(`click`,()=>{$(null),s.create(e,null).catch(Z)}),t})),$(`wall-sheet`)});for(let e of[`photo-library`,`photo-camera`])q(e).addEventListener(`change`,async e=>{let t=e.target,n=t.files?.[0];if(t.value=``,n){$(null),X(`Foto wird geladen …`);try{let e=await K(n,U),{width:t,height:r}=e,i=await(await G(e,.9)).arrayBuffer();await s.create(`photo`,{data:i,width:t,height:r}),q(`toast`).hidden=!0}catch(e){console.error(e),X(`Dieses Foto lässt sich nicht öffnen. Versuche ein anderes.`)}}});let v=null,y=``,b=q(`share-image`),x=q(`share-now`),S=q(`download`),C=e=>{x.hidden=!0,S.hidden=!1,q(`share-hint`).textContent=e};q(`share-button`).addEventListener(`click`,async()=>{URL.revokeObjectURL(y),b.removeAttribute(`src`),v=null,x.hidden=!1,x.disabled=!0,S.hidden=!0,q(`share-hint`).textContent=`Bild wird vorbereitet …`,$(`share-sheet`),await new Promise(e=>setTimeout(e,60));try{let e=await s.exportJpeg();v=new File([e],`sprayer.jpg`,{type:`image/jpeg`}),y=URL.createObjectURL(e),b.src=S.href=y,S.download=`sprayer.jpg`,navigator.canShare?.({files:[v]})?(x.disabled=!1,q(`share-hint`).textContent=`Zum Beispiel per WhatsApp oder in deine Fotos.`):C(`Halte das Bild gedrückt, um es zu sichern, oder lade es herunter.`)}catch(e){console.error(e),$(null),X(`Das Bild konnte nicht erstellt werden. Versuche es nochmals.`)}}),x.addEventListener(`click`,()=>{v&&navigator.share({files:[v]}).then(()=>$(null)).catch(e=>{e.name!==`AbortError`&&C(`Teilen geht hier nicht. Halte das Bild gedrückt, um es zu sichern, oder lade es herunter.`)})});let w=[],T=()=>{q(`gallery`).hidden=!0,q(`pieces`).replaceChildren(),w.forEach(e=>URL.revokeObjectURL(e)),w=[]},E=async()=>{await s.settle();let e=(await s.store.list()).filter(e=>e.count>0);w.forEach(e=>URL.revokeObjectURL(e)),w=[];let t=new Intl.DateTimeFormat(`de-CH`,{day:`numeric`,month:`long`,hour:`2-digit`,minute:`2-digit`}),n=e.map(e=>{let n=J(`img`,{alt:``});if(e.thumb){let t=URL.createObjectURL(new Blob([e.thumb],{type:`image/jpeg`}));w.push(t),n.src=t}let r=t.format(e.updated),i=J(`button`,{type:`button`,className:`open`,ariaLabel:`Piece vom ${r} öffnen`},n);i.addEventListener(`click`,()=>{s.open(e).then(T).catch(e=>{console.error(e),X(`Dieses Piece lässt sich nicht öffnen.`)})});let a=J(`button`,{type:`button`},`Duplizieren`);a.addEventListener(`click`,()=>{a.disabled=!0,s.store.duplicate(e).then(E).catch(()=>X(`Duplizieren hat nicht geklappt. Vielleicht ist der Speicher voll.`))});let o=J(`button`,{type:`button`,className:`danger`},`Löschen`);return o.addEventListener(`click`,async()=>{if(o.textContent===`Löschen`)o.textContent=`Sicher?`,setTimeout(()=>{o.textContent=`Löschen`},3e3);else try{await s.remove(e.id)&&await s.create(`brick`,null),await E()}catch{X(`Löschen hat nicht geklappt. Versuche es nochmals.`)}}),J(`article`,{className:`piece`},i,J(`time`,{},r),J(`div`,{},a,o))});q(`pieces`).replaceChildren(...n.length?n:[J(`p`,{},`Noch keine Pieces. Was du sprayst, wird hier automatisch gespeichert.`)])};q(`gallery-button`).addEventListener(`click`,()=>{$(null),q(`gallery`).hidden=!1,E().catch(e=>{console.error(e),X(`Die Galerie lässt sich nicht laden.`)})}),q(`gallery-close`).addEventListener(`click`,T);let D=await s.store.list().catch(e=>(console.error(e),X(`Hier kann nichts gespeichert werden. Vielleicht ist der private Modus aktiv.`),[]));try{D[0]?await s.open(D[0]):await s.create(`brick`,null)}catch(e){console.error(e),await s.create(`brick`,null)}r(),navigator.storage?.persist?.().catch(()=>void 0)})().catch(Z),navigator.serviceWorker?.register(`./sw.js`).catch(()=>void 0);</script>
 </body>
 </html>
