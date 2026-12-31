@@ -1,6 +1,6 @@
 // Speichert die ganze App auf dem Gerät, damit sie offline startet.
-// 982d57cc71 ändert sich mit jeder neuen App-Version, dadurch lädt der Browser sie neu.
-const CACHE = 'sprayer-982d57cc71';
+// cabbae35fb ändert sich mit jeder neuen App-Version, dadurch lädt der Browser sie neu.
+const CACHE = 'sprayer-cabbae35fb';
 const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
